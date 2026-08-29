@@ -1,0 +1,404 @@
+import React, { useState, useEffect } from 'react';
+import { MapPin, Briefcase, IndianRupee, Globe, Sparkles, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { UserInputFormState, Language, BusinessCategoryKey } from '../types';
+import { GUJARAT_DISTRICTS, getDistrictById, getTalukaById } from '../data/gujarat/districts';
+import { BUSINESS_CATEGORIES } from '../data/businesses/categories';
+import { formatINR } from '../utils/formatters';
+import { getTranslation } from '../utils/translations';
+
+interface InputFormViewProps {
+  currentLanguage: Language;
+  initialValues?: UserInputFormState;
+  onSubmit: (formData: UserInputFormState) => void;
+  onTriggerDemo: () => void;
+}
+
+export const InputFormView: React.FC<InputFormViewProps> = ({
+  currentLanguage,
+  initialValues,
+  onSubmit,
+  onTriggerDemo,
+}) => {
+  const [districtId, setDistrictId] = useState<string>(initialValues?.district || 'anand');
+  const [talukaId, setTalukaId] = useState<string>(initialValues?.taluka || 'anand');
+  const [villageName, setVillageName] = useState<string>(initialValues?.village || 'Mogri');
+  const [businessCategory, setBusinessCategory] = useState<BusinessCategoryKey>(
+    (initialValues?.businessCategory as BusinessCategoryKey) || 'dairy'
+  );
+  const [customCategoryName, setCustomCategoryName] = useState<string>(initialValues?.customCategoryName || '');
+  const [availableMarginCapital, setAvailableMarginCapital] = useState<number>(
+    initialValues?.availableMarginCapital || 100000
+  );
+  const [selectedLanguage, setSelectedLanguage] = useState<Language>(initialValues?.language || currentLanguage);
+
+  // Selected district & taluka objects for cascading dropdowns
+  const currentDistrictObj = getDistrictById(districtId) || GUJARAT_DISTRICTS[0];
+  const availableTalukas = currentDistrictObj.talukas;
+  const currentTalukaObj = getTalukaById(districtId, talukaId) || availableTalukas[0];
+  const availableVillages = currentTalukaObj.villages;
+
+  // Sync taluka when district changes
+  const handleDistrictChange = (newDistrictId: string) => {
+    setDistrictId(newDistrictId);
+    const dist = getDistrictById(newDistrictId);
+    if (dist && dist.talukas.length > 0) {
+      setTalukaId(dist.talukas[0].id);
+      if (dist.talukas[0].villages.length > 0) {
+        setVillageName(dist.talukas[0].villages[0].name);
+      }
+    }
+  };
+
+  // Sync village when taluka changes
+  const handleTalukaChange = (newTalukaId: string) => {
+    setTalukaId(newTalukaId);
+    const taluka = getTalukaById(districtId, newTalukaId);
+    if (taluka && taluka.villages.length > 0) {
+      setVillageName(taluka.villages[0].name);
+    }
+  };
+
+  const handlePresetCapital = (amount: number) => {
+    setAvailableMarginCapital(amount);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSubmit({
+      district: currentDistrictObj.name,
+      taluka: currentTalukaObj.name,
+      village: villageName,
+      availableMarginCapital: Number(availableMarginCapital) || 100000,
+      businessCategory,
+      customCategoryName: businessCategory === 'other' ? customCategoryName : undefined,
+      language: selectedLanguage,
+    });
+  };
+
+  // Live preview calculations
+  const previewProjectCost = Math.round((Number(availableMarginCapital) || 100000) / 0.10);
+  const previewMaxLoan = Math.round(previewProjectCost * 0.90);
+  const previewScheme = previewProjectCost < 140000 ? 'Micro Finance Scheme (6.5%)' : 'Term Loan Scheme (8.0%)';
+
+  return (
+    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
+      {/* Header Banner */}
+      <div className="bg-white rounded-xl border border-stone-200 border-t-4 border-t-[#2D5A27] p-6 sm:p-8 mb-8 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-[#F27D26]/10 text-[#F27D26] border border-[#F27D26]/30 mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
+              <span>Problem Statement P11 Intake Flow</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
+              {getTranslation(currentLanguage, 'formTitle')}
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              {getTranslation(currentLanguage, 'formSubtitle')}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onTriggerDemo}
+            className="self-start sm:self-center px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#F27D26] hover:brightness-110 text-white rounded transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
+          >
+            <Sparkles className="w-4 h-4 text-white" />
+            <span>{getTranslation(currentLanguage, 'btnDemoFill')}</span>
+          </button>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {/* SECTION A: LOCATION */}
+        <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+              A
+            </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+                {getTranslation(currentLanguage, 'secALabel')}
+              </h3>
+              <p className="text-xs text-stone-500">
+                Select your rural or semi-urban administrative cluster in Gujarat
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* District */}
+            <div>
+              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+                {getTranslation(currentLanguage, 'districtLabel')} <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <select
+                  value={districtId}
+                  onChange={(e) => handleDistrictChange(e.target.value)}
+                  className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+                >
+                  {GUJARAT_DISTRICTS.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.name} ({d.zone})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Taluka */}
+            <div>
+              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+                {getTranslation(currentLanguage, 'talukaLabel')} <span className="text-red-500">*</span>
+              </label>
+              <select
+                value={talukaId}
+                onChange={(e) => handleTalukaChange(e.target.value)}
+                className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+              >
+                {availableTalukas.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Village */}
+            <div>
+              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+                {getTranslation(currentLanguage, 'villageLabel')} <span className="text-red-500">*</span>
+              </label>
+              <select
+                value={villageName}
+                onChange={(e) => setVillageName(e.target.value)}
+                className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+              >
+                {availableVillages.map((v) => (
+                  <option key={v.id} value={v.name}>
+                    {v.name} (~{v.populationEstimate} pop)
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Micro Location Info Pill */}
+          <div className="mt-4 p-3 bg-[#FAF9F6] rounded border border-stone-200 text-xs text-stone-600 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              <strong>Primary Produce:</strong> {currentDistrictObj.marketCharacteristics.majorProduce.join(', ')}
+            </span>
+            <span>•</span>
+            <span>
+              <strong>Agro Type:</strong> {currentDistrictObj.marketCharacteristics.agroType}
+            </span>
+            <span>•</span>
+            <span>
+              <strong>Connectivity:</strong> {currentTalukaObj.villages[0]?.roadConnectivity || 'Paved Access'}
+            </span>
+          </div>
+        </div>
+
+        {/* SECTION B: PROPOSED BUSINESS CATEGORY */}
+        <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+              B
+            </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+                {getTranslation(currentLanguage, 'secBLabel')}
+              </h3>
+              <p className="text-xs text-stone-500">
+                Choose the primary micro-enterprise activity you intend to establish
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            {BUSINESS_CATEGORIES.map((cat) => {
+              const isSelected = businessCategory === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setBusinessCategory(cat.key)}
+                  className={`text-left p-3.5 rounded border transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#2D5A27]/5 border-[#2D5A27] ring-1 ring-[#2D5A27]'
+                      : 'bg-stone-50/70 border-stone-200 hover:bg-white hover:border-stone-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-bold text-xs text-stone-900">{cat.label}</span>
+                    {isSelected && <CheckCircle2 className="w-4 h-4 text-[#2D5A27]" />}
+                  </div>
+                  <p className="text-[11px] text-stone-500 line-clamp-2 leading-relaxed">
+                    {cat.description}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Custom Category Input if 'other' is selected */}
+          {businessCategory === 'other' && (
+            <div className="mt-4">
+              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+                Specify Custom Enterprise Name / Description
+              </label>
+              <input
+                type="text"
+                required
+                value={customCategoryName}
+                onChange={(e) => setCustomCategoryName(e.target.value)}
+                placeholder="e.g. Vermicompost Fertilizer Unit, Solar Pump Maintenance Shop"
+                className="w-full bg-stone-50 border border-stone-300 rounded px-4 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* SECTION C: AVAILABLE MARGIN CAPITAL */}
+        <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+              C
+            </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+                {getTranslation(currentLanguage, 'secCLabel')}
+              </h3>
+              <p className="text-xs text-stone-500">
+                {getTranslation(currentLanguage, 'marginHelpText')}
+              </p>
+            </div>
+          </div>
+
+          {/* Amount Input & Preset Buttons */}
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+                {getTranslation(currentLanguage, 'marginCapitalLabel')} <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-500 font-bold">
+                  ₹
+                </div>
+                <input
+                  type="number"
+                  min="5000"
+                  max="5000000"
+                  step="5000"
+                  required
+                  value={availableMarginCapital}
+                  onChange={(e) => setAvailableMarginCapital(Number(e.target.value))}
+                  className="w-full pl-8 pr-4 py-3 bg-stone-50 border border-stone-300 rounded text-base font-extrabold text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
+                />
+              </div>
+            </div>
+
+            {/* Quick Presets */}
+            <div className="flex flex-wrap gap-2">
+              <span className="text-xs text-stone-500 self-center mr-1">Quick Select:</span>
+              {[50000, 100000, 200000, 500000].map((amt) => (
+                <button
+                  key={amt}
+                  type="button"
+                  onClick={() => handlePresetCapital(amt)}
+                  className={`px-3 py-1.5 text-xs font-bold rounded border transition-all cursor-pointer ${
+                    availableMarginCapital === amt
+                      ? 'bg-[#2D5A27] text-white border-[#2D5A27]'
+                      : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'
+                  }`}
+                >
+                  {formatINR(amt)}
+                </button>
+              ))}
+            </div>
+
+            {/* Real-time Math Preview Box */}
+            <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded-xl p-4 text-xs">
+              <div className="text-[#2D5A27] font-bold mb-2 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
+                <ShieldCheck className="w-4 h-4 text-[#2D5A27]" />
+                <span>Deterministic P11 Formula Preview</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <span className="text-stone-500 block">Feasible Project Cost:</span>
+                  <span className="text-sm font-extrabold text-stone-900">{formatINR(previewProjectCost)}</span>
+                  <span className="text-[10px] text-stone-400 block">(Capital ÷ 0.10)</span>
+                </div>
+                <div>
+                  <span className="text-stone-500 block">Max 90% Loan Eligibility:</span>
+                  <span className="text-sm font-extrabold text-[#2D5A27]">{formatINR(previewMaxLoan)}</span>
+                  <span className="text-[10px] text-[#2D5A27] block">(90% Institutional Credit)</span>
+                </div>
+                <div>
+                  <span className="text-stone-500 block">Scheme Routing:</span>
+                  <span className="text-xs font-bold text-stone-800 block mt-0.5">{previewScheme}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* SECTION D: PREFERRED LANGUAGE */}
+        <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+              D
+            </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+                {getTranslation(currentLanguage, 'secDLabel')}
+              </h3>
+              <p className="text-xs text-stone-500">
+                Choose the language for the AI-generated feasibility report
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            {[
+              { code: 'en', label: 'English', sub: 'Standard Business Report' },
+              { code: 'gu', label: 'ગુજરાતી', sub: 'સંપૂર્ણ ગુજરાતી અહેવાલ' },
+              { code: 'hi', label: 'हिन्दी', sub: 'सम्पूर्ण हिन्दी रिपोर्ट' },
+            ].map((lang) => {
+              const isSelected = selectedLanguage === lang.code;
+              return (
+                <button
+                  key={lang.code}
+                  type="button"
+                  onClick={() => setSelectedLanguage(lang.code as Language)}
+                  className={`p-3.5 text-center rounded border transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#2D5A27] text-white border-[#2D5A27] shadow-xs'
+                      : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                  }`}
+                >
+                  <div className="font-bold text-xs uppercase tracking-wider">{lang.label}</div>
+                  <div className={`text-[10px] mt-0.5 ${isSelected ? 'text-emerald-100' : 'text-stone-500'}`}>
+                    {lang.sub}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* SUBMIT BUTTON */}
+        <div className="pt-2">
+          <button
+            type="submit"
+            className="w-full py-4 px-6 rounded bg-[#F27D26] hover:brightness-110 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-md hover:scale-[1.005] transition-all cursor-pointer"
+          >
+            <span>{getTranslation(selectedLanguage, 'btnGenerate')}</span>
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};

@@ -1,0 +1,6 @@
+{
+  "name": "Gujarat Business Advisor",
+  "description": "AI-driven hyper-local business feasibility analysis and financial structuring assistant for rural micro-entrepreneurs in Gujarat, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
