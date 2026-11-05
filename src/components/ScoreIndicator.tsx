@@ -11,7 +11,6 @@ interface ScoreIndicatorProps {
 export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentLanguage }) => {
   const {
     overallScore,
-    verdictLabel,
     demandScore,
     competitionScore,
     budgetFitScore,
@@ -21,12 +20,18 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
     reasonsForScore,
   } = scores;
 
-  // Determine badge color
+  // Determine verdict from overall feasibility score
   let badgeColor = 'bg-[#2D5A27] text-white';
+  let verdictKey = 'badgeGoodPotential';
 
   if (overallScore < 60) {
+    badgeColor = 'bg-red-600 text-white';
+    verdictKey = 'badgeNotFeasible';
+  } else if (overallScore < 75) {
     badgeColor = 'bg-[#F27D26] text-white';
+    verdictKey = 'badgeModerate';
   }
+  const displayVerdict = getTranslation(currentLanguage, verdictKey);
 
   const dimensions = [
     { label: getTranslation(currentLanguage, 'scoreDemand'), val: demandScore, color: 'bg-[#2D5A27]' },
@@ -55,7 +60,7 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
           <div>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
               <span className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded ${badgeColor}`}>
-                {verdictLabel || getTranslation(currentLanguage, 'badgeGoodPotential')}
+                {displayVerdict}
               </span>
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded border border-[#2D5A27]/20">
                 P11 Advisory Score

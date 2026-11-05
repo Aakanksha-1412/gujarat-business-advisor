@@ -302,7 +302,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
             {/* Quick Presets */}
             <div className="flex flex-wrap gap-2">
               <span className="text-xs text-stone-500 self-center mr-1">Quick Select:</span>
-              {[50000, 100000, 200000, 500000].map((amt) => (
+              {[5000, 10000, 15000, 30000, 50000, 100000, 200000, 500000].map((amt) => (
                 <button
                   key={amt}
                   type="button"

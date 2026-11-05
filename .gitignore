@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Separate AryaStay checkouts and local work files
+AryaStay/
+AryaStay-*/
+*.dump
+_old-work/
