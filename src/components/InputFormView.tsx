@@ -10,6 +10,9 @@ import { FinancialService } from '../services/financialService';
 import { formatINR } from '../utils/formatters';
 import { getTranslation } from '../utils/translations';
 
+/** Dropdown value for a village that is not in the census list. */
+const OTHER_VILLAGE = '__other__';
+
 interface InputFormViewProps {
   currentLanguage: Language;
   initialValues?: UserInputFormState;
@@ -50,6 +53,9 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
     ([name]) => name.toLowerCase() === villageName.trim().toLowerCase()
   );
 
+  // The user's village is not in the list, so they type its name
+  const [isOtherVillage, setIsOtherVillage] = useState<boolean>(Boolean(villageName.trim()) && !censusVillage);
+
   // Sync taluka when district changes
   const handleDistrictChange = (newDistrictId: string) => {
     setDistrictId(newDistrictId);
@@ -58,6 +64,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
     if (dist && dist.talukas.length > 0) {
       setTalukaId(dist.talukas[0].id);
       setVillageName('');
+      setIsOtherVillage(false);
     }
   };
 
@@ -66,6 +73,18 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
     setTalukaId(newTalukaId);
     setKnownCompetitors('');
     setVillageName('');
+    setIsOtherVillage(false);
+  };
+
+  const handleVillageChange = (value: string) => {
+    setIsOtherVillage(value === OTHER_VILLAGE);
+    setVillageName(value === OTHER_VILLAGE ? '' : value);
+  };
+
+  // Translated message for an empty village, kept clear of the fixed header
+  const showVillageError = (e: React.FormEvent<HTMLSelectElement | HTMLInputElement>, key: string) => {
+    e.currentTarget.setCustomValidity(getTranslation(currentLanguage, key));
+    e.currentTarget.scrollIntoView({ block: 'center' });
   };
 
   const handlePresetCapital = (amount: number) => {
@@ -146,7 +165,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
               </label>
               <div className="relative">
                 <select
-                  value={districtId}
+                  value={currentDistrictObj.id}
                   onChange={(e) => handleDistrictChange(e.target.value)}
                   className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
                 >
@@ -165,7 +184,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 {getTranslation(currentLanguage, 'talukaLabel')} <span className="text-red-500">*</span>
               </label>
               <select
-                value={talukaId}
+                value={currentTalukaObj.id}
                 onChange={(e) => handleTalukaChange(e.target.value)}
                 className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
               >
@@ -182,29 +201,43 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
               <label className="block text-sm font-bold text-stone-700 mb-1.5">
                 {getTranslation(currentLanguage, 'villageLabel')} <span className="text-red-500">*</span>
               </label>
-              <input
-                type="text"
-                list="village-list"
+              <select
                 required
-                maxLength={80}
-                value={villageName}
+                value={isOtherVillage ? OTHER_VILLAGE : censusVillage?.[0] ?? ''}
                 onChange={(e) => {
                   e.target.setCustomValidity('');
-                  setVillageName(e.target.value);
+                  handleVillageChange(e.target.value);
                 }}
-                onInvalid={(e) => {
-                  e.currentTarget.setCustomValidity(getTranslation(currentLanguage, 'inVillage'));
-                  // Keep the empty box clear of the fixed header
-                  e.currentTarget.scrollIntoView({ block: 'center' });
-                }}
-                placeholder={getTranslation(currentLanguage, 'inVillage')}
+                onInvalid={(e) => showVillageError(e, 'villagePlaceholder')}
                 className="scroll-mt-48 w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
-              />
-              <datalist id="village-list">
-                {availableVillages.map(([name], index) => (
-                  <option key={index} value={name} />
+              >
+                <option value="" disabled>
+                  {getTranslation(currentLanguage, 'villagePlaceholder')}
+                </option>
+                <option value={OTHER_VILLAGE}>{getTranslation(currentLanguage, 'inOtherVillage')}</option>
+                {availableVillages.map(([name]) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
                 ))}
-              </datalist>
+              </select>
+              {isOtherVillage && (
+                <input
+                  type="text"
+                  required
+                  autoFocus
+                  maxLength={80}
+                  value={villageName}
+                  onChange={(e) => {
+                    e.target.setCustomValidity('');
+                    setVillageName(e.target.value);
+                  }}
+                  onInvalid={(e) => showVillageError(e, 'inVillage')}
+                  aria-label={getTranslation(currentLanguage, 'inVillage')}
+                  placeholder={getTranslation(currentLanguage, 'inVillage')}
+                  className="mt-2 scroll-mt-48 w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+                />
+              )}
               {villageName.trim() && (
                 <p className="mt-1 text-[13px] text-stone-500">
                   {censusVillage
