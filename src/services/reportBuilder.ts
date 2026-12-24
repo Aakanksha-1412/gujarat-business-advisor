@@ -106,6 +106,11 @@ export function buildReport(input: UserInputFormState, mapped: MappedCompetitors
       ? [L(`Large customer base within 5 km`, `5 કિમીમાં મોટો ગ્રાહક વર્ગ`, `5 किमी में बड़ा ग्राहक आधार`)]
       : []),
   ];
+  const shortfallText = L(
+    `You must add ${inr(plan.fundingShortfall)} more yourself`,
+    `તમારે વધુ ${inr(plan.fundingShortfall)} ઉમેરવા પડશે`,
+    `आपको ${inr(plan.fundingShortfall)} और जोड़ने होंगे`
+  );
   const weaknesses = [
     breakevenText,
     L(
@@ -113,9 +118,7 @@ export function buildReport(input: UserInputFormState, mapped: MappedCompetitors
       `EMI શરૂ થાય તે પહેલાં સંચાલન ખર્ચ માટે મહિને માત્ર ${inr(plan.monthlyOperatingBudget)} ઉપલબ્ધ`,
       `EMI शुरू होने से पहले संचालन खर्च के लिए महीने में केवल ${inr(plan.monthlyOperatingBudget)} उपलब्ध`
     ),
-    ...(plan.fundingShortfall > 0
-      ? [L(`You must add ${inr(plan.fundingShortfall)} more yourself`, `તમારે વધુ ${inr(plan.fundingShortfall)} ઉમેરવા પડશે`, `आपको ${inr(plan.fundingShortfall)} और जोड़ने होंगे`)]
-      : []),
+    ...(plan.fundingShortfall > 0 ? [shortfallText] : []),
     ...(!clusters ? [L(`No related cluster found nearby`, `નજીકમાં સંબંધિત ક્લસ્ટર મળ્યું નથી`, `पास में संबंधित क्लस्टर नहीं मिला`)] : []),
   ];
 
@@ -183,23 +186,39 @@ export function buildReport(input: UserInputFormState, mapped: MappedCompetitors
     score.competitionLevel === 'Low' && L('Few similar businesses for this population', 'વસ્તીના પ્રમાણમાં સમાન વ્યવસાય ઓછા', 'आबादी के हिसाब से समान व्यवसाय कम'),
   ].filter((s): s is string => Boolean(s));
 
+  const crowdedText = L('Many similar businesses for this population', 'વસ્તીના પ્રમાણમાં સમાન વ્યવસાય ઘણા', 'आबादी के हिसाब से समान व्यवसाय ज्यादा');
+  const smallText = L(
+    `Only ${inr(plan.equipmentCost)} is planned for equipment. Check that it buys a workable setup`,
+    `સાધનો માટે માત્ર ${inr(plan.equipmentCost)} છે. તેનાથી કામ શરૂ થઈ શકે કે નહીં તે તપાસો`,
+    `उपकरणों के लिए केवल ${inr(plan.equipmentCost)} हैं। जांचें कि इससे काम शुरू हो सकता है`
+  );
+  const needHighText = L(
+    `Each nearby household would need to spend about ${inr(score.need)} a month with you`,
+    `નજીકના દરેક પરિવારે તમારી પાસે મહિને આશરે ${inr(score.need)} ખર્ચવા પડે`,
+    `पास के हर परिवार को आपके यहां महीने में लगभग ${inr(score.need)} खर्च करने होंगे`
+  );
+  const isCrowded = score.competitionLevel === 'High' || score.competitionLevel === 'Very High';
+
+  // The most serious risk that applies comes first
+  const mainRisk =
+    plan.fundingShortfall > 0
+      ? shortfallText
+      : score.isSmallProject
+        ? smallText
+        : score.need > 75
+          ? needHighText
+          : isCrowded
+            ? crowdedText
+            : score.gap > 3
+              ? breakevenText
+              : text.supply[0][lang];
+
   const cautions = [
     score.competitionLevel === 'Unknown' &&
       L('Competition is not known yet, so it counts as neutral', 'સ્પર્ધા હજી જાણીતી નથી, તેથી તટસ્થ ગણી છે', 'प्रतिस्पर्धा अभी पता नहीं, इसलिए तटस्थ मानी है'),
-    (score.competitionLevel === 'High' || score.competitionLevel === 'Very High') &&
-      L('Many similar businesses for this population', 'વસ્તીના પ્રમાણમાં સમાન વ્યવસાય ઘણા', 'आबादी के हिसाब से समान व्यवसाय ज्यादा'),
-    score.isSmallProject &&
-      L(
-        `Only ${inr(plan.equipmentCost)} is planned for equipment. Check that it buys a workable setup`,
-        `સાધનો માટે માત્ર ${inr(plan.equipmentCost)} છે. તેનાથી કામ શરૂ થઈ શકે કે નહીં તે તપાસો`,
-        `उपकरणों के लिए केवल ${inr(plan.equipmentCost)} हैं। जांचें कि इससे काम शुरू हो सकता है`
-      ),
-    score.need > 30 &&
-      L(
-        `Each nearby household would need to spend about ${inr(score.need)} a month with you`,
-        `નજીકના દરેક પરિવારે તમારી પાસે મહિને આશરે ${inr(score.need)} ખર્ચવા પડે`,
-        `पास के हर परिवार को आपके यहां महीने में लगभग ${inr(score.need)} खर्च करने होंगे`
-      ),
+    isCrowded && crowdedText,
+    score.isSmallProject && smallText,
+    score.need > 30 && needHighText,
     score.gap > 3 && breakevenText,
     !clusters && L('No related local cluster in our data', 'અમારી માહિતીમાં સંબંધિત સ્થાનિક ક્લસ્ટર નથી', 'हमारे डेटा में संबंधित स्थानीय क्लस्टर नहीं'),
   ].filter((s): s is string => Boolean(s));
@@ -286,6 +305,7 @@ export function buildReport(input: UserInputFormState, mapped: MappedCompetitors
       pricingOpportunityScore: score.pricing,
       reasonsForScore: { positive, cautions },
     },
+    mainRisk,
     financialPlan: plan,
     recommendedNextSteps: [
       {

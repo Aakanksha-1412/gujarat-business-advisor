@@ -58,7 +58,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({ currentLanguage, c
             >
               <div className="flex items-center gap-3 mb-2">
                 <div
-                  className={`w-8 h-8 rounded flex items-center justify-center font-bold text-xs shrink-0 ${
+                  className={`w-8 h-8 rounded flex items-center justify-center font-bold text-sm shrink-0 ${
                     isActive
                       ? 'bg-[#2D5A27] text-white'
                       : isPassed
@@ -68,11 +68,11 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({ currentLanguage, c
                 >
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="font-bold text-sm text-stone-900 leading-snug">
+                <span className="font-bold text-base text-stone-900 leading-snug">
                   {s.title}
                 </span>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed pl-1">
+              <p className="text-sm text-stone-600 leading-relaxed pl-1">
                 {s.desc}
               </p>
 

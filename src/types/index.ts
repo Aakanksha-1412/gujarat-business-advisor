@@ -205,6 +205,8 @@ export interface FeasibilityReport {
 
   // Feasibility Score & Financials
   feasibilityScore: FeasibilityScores;
+  /** The one risk to plan for first, chosen by fixed rules. */
+  mainRisk: string;
   financialPlan: FinancialPlan;
 
   // Next Steps & Advisory

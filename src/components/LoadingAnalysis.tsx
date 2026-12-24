@@ -44,7 +44,7 @@ export const LoadingAnalysis: React.FC<LoadingAnalysisProps> = ({ currentLanguag
       <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-stone-900 mb-1">
         {getTranslation(currentLanguage, 'loadingHeader')}
       </h2>
-      <p className="text-xs text-stone-600 mb-8 max-w-md mx-auto">
+      <p className="text-sm text-stone-600 mb-8 max-w-md mx-auto">
         {getTranslation(currentLanguage, 'loadingSub')}
       </p>
 
@@ -73,11 +73,11 @@ export const LoadingAnalysis: React.FC<LoadingAnalysisProps> = ({ currentLanguag
                 ) : (
                   <div className="w-4 h-4 rounded-full border border-stone-300 shrink-0" />
                 )}
-                <span className="text-xs font-medium">{step.text}</span>
+                <span className="text-sm font-medium">{step.text}</span>
               </div>
 
               {isDone && (
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A27] bg-[#2D5A27]/10 px-1.5 py-0.5 rounded border border-[#2D5A27]/20">
+                <span className="text-[13px] font-bold uppercase tracking-wider text-[#2D5A27] bg-[#2D5A27]/10 px-1.5 py-0.5 rounded border border-[#2D5A27]/20">
                   {getTranslation(currentLanguage, 'loadDone')}
                 </span>
               )}

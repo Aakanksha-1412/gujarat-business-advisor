@@ -8,6 +8,13 @@ interface ScoreIndicatorProps {
   currentLanguage: Language;
 }
 
+/** Verdict label and badge colour for an overall score. */
+export function getVerdict(overallScore: number) {
+  if (overallScore < 60) return { key: 'badgeNotFeasible', color: 'bg-red-600 text-white' };
+  if (overallScore < 75) return { key: 'badgeModerate', color: 'bg-[#F27D26] text-white' };
+  return { key: 'badgeGoodPotential', color: 'bg-[#2D5A27] text-white' };
+}
+
 export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentLanguage }) => {
   const {
     overallScore,
@@ -20,17 +27,7 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
     reasonsForScore,
   } = scores;
 
-  // Determine verdict from overall feasibility score
-  let badgeColor = 'bg-[#2D5A27] text-white';
-  let verdictKey = 'badgeGoodPotential';
-
-  if (overallScore < 60) {
-    badgeColor = 'bg-red-600 text-white';
-    verdictKey = 'badgeNotFeasible';
-  } else if (overallScore < 75) {
-    badgeColor = 'bg-[#F27D26] text-white';
-    verdictKey = 'badgeModerate';
-  }
+  const { key: verdictKey, color: badgeColor } = getVerdict(overallScore);
   const displayVerdict = getTranslation(currentLanguage, verdictKey);
 
   const dimensions = [
@@ -53,31 +50,31 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
               <span className="text-3xl sm:text-4xl font-extrabold text-[#2D5A27] tracking-tight">
                 {overallScore}
               </span>
-              <span className="text-[10px] font-bold text-stone-500 block -mt-1 uppercase tracking-wider">/ 100</span>
+              <span className="text-[13px] font-bold text-stone-500 block -mt-1 uppercase tracking-wider">/ 100</span>
             </div>
           </div>
 
           <div>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
-              <span className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded ${badgeColor}`}>
+              <span className={`px-3 py-1 text-sm font-bold uppercase tracking-wider rounded ${badgeColor}`}>
                 {displayVerdict}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded border border-[#2D5A27]/20">
+              <span className="text-[13px] uppercase font-bold tracking-widest text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded border border-[#2D5A27]/20">
                 {getTranslation(currentLanguage, 'scTag')}
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-stone-900">
               {getTranslation(currentLanguage, 'feasibilityScoreTitle')}
             </h3>
-            <p className="text-xs text-stone-600 max-w-md">
+            <p className="text-sm text-stone-600 max-w-md">
               {getTranslation(currentLanguage, 'scSub')}
             </p>
           </div>
         </div>
 
         {/* Prototype scoring notice */}
-        <div className="bg-[#FAF9F6] border border-stone-200 rounded p-3 text-[11px] text-stone-600 max-w-xs text-left">
-          <div className="flex items-center gap-1 font-bold text-stone-900 mb-1 uppercase tracking-wider text-[10px]">
+        <div className="bg-[#FAF9F6] border border-stone-200 rounded p-3 text-[13px] text-stone-600 max-w-xs text-left">
+          <div className="flex items-center gap-1 font-bold text-stone-900 mb-1 uppercase tracking-wider text-[13px]">
             <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
             <span>{getTranslation(currentLanguage, 'scNoteTitle')}</span>
           </div>
@@ -87,14 +84,14 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
 
       {/* Dimensional Breakdown Bar Chart */}
       <div className="py-6 border-b border-stone-200">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-4 flex items-center gap-2">
+        <h4 className="text-sm font-bold uppercase tracking-wider text-stone-700 mb-4 flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-[#2D5A27]" />
           <span>{getTranslation(currentLanguage, 'scoreBreakdownTitle')}</span>
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
           {dimensions.map((dim, idx) => (
             <div key={idx} className="bg-stone-50/80 p-3 rounded border border-stone-200">
-              <div className="flex justify-between items-center text-xs mb-1.5 font-medium">
+              <div className="flex justify-between items-center text-sm mb-1.5 font-medium">
                 <span className="text-stone-800">{dim.label}</span>
                 <span className="font-bold text-stone-900">{dim.val}%</span>
               </div>
@@ -111,7 +108,7 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
 
       {/* "Why this score?" Explanation */}
       <div className="pt-6">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3 flex items-center gap-2">
+        <h4 className="text-sm font-bold uppercase tracking-wider text-stone-900 mb-3 flex items-center gap-2">
           <HelpCircle className="w-4 h-4 text-[#2D5A27]" />
           <span>{getTranslation(currentLanguage, 'whyThisScore')}</span>
         </h4>
@@ -119,11 +116,11 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Positive Drivers */}
           <div className="bg-[#2D5A27]/5 border border-[#2D5A27]/20 rounded-xl p-4">
-            <div className="text-xs font-bold text-[#2D5A27] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <div className="text-sm font-bold text-[#2D5A27] uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#2D5A27]" />
               <span>{getTranslation(currentLanguage, 'positivesTitle')}</span>
             </div>
-            <ul className="space-y-2 text-xs text-stone-800">
+            <ul className="space-y-2 text-sm text-stone-800">
               {reasonsForScore.positive.map((reason, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-[#2D5A27] font-bold">✓</span>
@@ -135,11 +132,11 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
 
           {/* Key Cautions */}
           <div className="bg-[#F27D26]/5 border border-[#F27D26]/20 rounded-xl p-4">
-            <div className="text-xs font-bold text-[#F27D26] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <div className="text-sm font-bold text-[#F27D26] uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <AlertTriangle className="w-4 h-4 text-[#F27D26]" />
               <span>{getTranslation(currentLanguage, 'cautionsTitle')}</span>
             </div>
-            <ul className="space-y-2 text-xs text-stone-800">
+            <ul className="space-y-2 text-sm text-stone-800">
               {reasonsForScore.cautions.map((caution, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-[#F27D26] font-bold">⚠</span>

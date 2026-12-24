@@ -21,7 +21,7 @@ export const HowItWorksModal: React.FC<HowItWorksModalProps> = ({ isOpen, onClos
             <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center">
               <Layers className="w-4 h-4" />
             </div>
-            <h3 className="text-sm font-bold text-stone-900">{t('heroCtaHowItWorks')}</h3>
+            <h3 className="text-base font-bold text-stone-900">{t('heroCtaHowItWorks')}</h3>
           </div>
           <button
             onClick={onClose}
@@ -35,10 +35,10 @@ export const HowItWorksModal: React.FC<HowItWorksModalProps> = ({ isOpen, onClos
         <div className="p-6 overflow-y-auto space-y-3">
           {['hwA', 'hwB', 'hwC', 'hwD'].map((key, index) => (
             <div key={key} className="bg-white border border-stone-200 p-4 rounded-lg">
-              <h4 className="font-bold text-sm text-[#2D5A27] mb-1">
+              <h4 className="font-bold text-base text-[#2D5A27] mb-1">
                 {index + 1}. {t(`${key}T`)}
               </h4>
-              <p className="text-sm text-stone-700 leading-relaxed">{t(`${key}D`)}</p>
+              <p className="text-base text-stone-700 leading-relaxed">{t(`${key}D`)}</p>
             </div>
           ))}
         </div>
@@ -46,7 +46,7 @@ export const HowItWorksModal: React.FC<HowItWorksModalProps> = ({ isOpen, onClos
         <div className="px-6 py-3 border-t border-stone-200 bg-white rounded-b-xl text-right">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold bg-[#2D5A27] hover:brightness-110 text-white rounded transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm font-bold bg-[#2D5A27] hover:brightness-110 text-white rounded transition-colors cursor-pointer"
           >
             {t('closeWord')}
           </button>

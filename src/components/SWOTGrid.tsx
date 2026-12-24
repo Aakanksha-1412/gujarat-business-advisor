@@ -13,10 +13,10 @@ export const SWOTGrid: React.FC<SWOTGridProps> = ({ swot, currentLanguage }) => 
     <div className="bg-white rounded-xl border border-stone-200 border-t-4 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
       <div className="flex items-center justify-between pb-4 mb-6 border-b border-stone-200">
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
+          <h3 className="text-base font-bold uppercase tracking-wider text-stone-900">
             {getTranslation(currentLanguage, 'comp3Title')}
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-sm text-stone-600">
             {getTranslation(currentLanguage, 'c3Sub')}
           </p>
         </div>
@@ -25,11 +25,11 @@ export const SWOTGrid: React.FC<SWOTGridProps> = ({ swot, currentLanguage }) => 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Strengths */}
         <div className="bg-[#FAF9F6] border border-[#2D5A27]/30 border-t-2 border-t-[#2D5A27] rounded-xl p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-[#2D5A27] font-bold text-xs uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-[#2D5A27] font-bold text-sm uppercase tracking-wider mb-3">
             <ShieldCheck className="w-4 h-4 text-[#2D5A27]" />
             <span>{getTranslation(currentLanguage, 'swotStrengths')}</span>
           </div>
-          <ul className="space-y-2 text-xs text-stone-800">
+          <ul className="space-y-2 text-sm text-stone-800">
             {swot.strengths.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2 bg-white p-2.5 rounded border border-stone-200">
                 <span className="text-[#2D5A27] font-bold">✓</span>
@@ -41,11 +41,11 @@ export const SWOTGrid: React.FC<SWOTGridProps> = ({ swot, currentLanguage }) => 
 
         {/* Weaknesses */}
         <div className="bg-[#FAF9F6] border border-stone-300 border-t-2 border-t-stone-600 rounded-xl p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-stone-800 font-bold text-xs uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-stone-800 font-bold text-sm uppercase tracking-wider mb-3">
             <AlertCircle className="w-4 h-4 text-stone-600" />
             <span>{getTranslation(currentLanguage, 'swotWeaknesses')}</span>
           </div>
-          <ul className="space-y-2 text-xs text-stone-800">
+          <ul className="space-y-2 text-sm text-stone-800">
             {swot.weaknesses.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2 bg-white p-2.5 rounded border border-stone-200">
                 <span className="text-stone-500 font-bold">•</span>
@@ -57,11 +57,11 @@ export const SWOTGrid: React.FC<SWOTGridProps> = ({ swot, currentLanguage }) => 
 
         {/* Opportunities */}
         <div className="bg-[#FAF9F6] border border-[#2D5A27]/30 border-t-2 border-t-[#2D5A27] rounded-xl p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-[#2D5A27] font-bold text-xs uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-[#2D5A27] font-bold text-sm uppercase tracking-wider mb-3">
             <Sparkles className="w-4 h-4 text-[#2D5A27]" />
             <span>{getTranslation(currentLanguage, 'swotOpportunities')}</span>
           </div>
-          <ul className="space-y-2 text-xs text-stone-800">
+          <ul className="space-y-2 text-sm text-stone-800">
             {swot.opportunities.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2 bg-white p-2.5 rounded border border-stone-200">
                 <span className="text-[#2D5A27] font-bold">↗</span>
@@ -73,11 +73,11 @@ export const SWOTGrid: React.FC<SWOTGridProps> = ({ swot, currentLanguage }) => 
 
         {/* Threats */}
         <div className="bg-[#FAF9F6] border border-[#F27D26]/30 border-t-2 border-t-[#F27D26] rounded-xl p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-[#F27D26] font-bold text-xs uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-[#F27D26] font-bold text-sm uppercase tracking-wider mb-3">
             <AlertTriangle className="w-4 h-4 text-[#F27D26]" />
             <span>{getTranslation(currentLanguage, 'swotThreats')}</span>
           </div>
-          <ul className="space-y-2 text-xs text-stone-800">
+          <ul className="space-y-2 text-sm text-stone-800">
             {swot.threats.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2 bg-white p-2.5 rounded border border-stone-200">
                 <span className="text-[#F27D26] font-bold">⚠</span>

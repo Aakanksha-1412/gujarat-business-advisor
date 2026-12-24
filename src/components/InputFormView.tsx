@@ -98,14 +98,14 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
       <div className="bg-white rounded-xl border border-stone-200 border-t-4 border-t-[#2D5A27] p-6 sm:p-8 mb-8 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-[#F27D26]/10 text-[#F27D26] border border-[#F27D26]/30 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[13px] font-bold uppercase tracking-widest bg-[#F27D26]/10 text-[#F27D26] border border-[#F27D26]/30 mb-2">
               <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
               <span>{getTranslation(currentLanguage, 'inTag')}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
               {getTranslation(currentLanguage, 'formTitle')}
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+            <p className="text-sm sm:text-base text-stone-600 mt-1">
               {getTranslation(currentLanguage, 'formSubtitle')}
             </p>
           </div>
@@ -113,7 +113,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
           <button
             type="button"
             onClick={onTriggerDemo}
-            className="self-start sm:self-center px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#F27D26] hover:brightness-110 text-white rounded transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="self-start sm:self-center px-4 py-2 text-sm font-bold uppercase tracking-wider bg-[#F27D26] hover:brightness-110 text-white rounded transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <Sparkles className="w-4 h-4 text-white" />
             <span>{getTranslation(currentLanguage, 'btnDemoFill')}</span>
@@ -125,14 +125,14 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
         {/* SECTION A: LOCATION */}
         <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
-            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-sm">
               A
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
                 {getTranslation(currentLanguage, 'secALabel')}
               </h3>
-              <p className="text-xs text-stone-500">
+              <p className="text-sm text-stone-500">
                 {getTranslation(currentLanguage, 'inA')}
               </p>
             </div>
@@ -141,14 +141,14 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* District */}
             <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+              <label className="block text-sm font-bold text-stone-700 mb-1.5">
                 {getTranslation(currentLanguage, 'districtLabel')} <span className="text-red-500">*</span>
               </label>
               <div className="relative">
                 <select
                   value={districtId}
                   onChange={(e) => handleDistrictChange(e.target.value)}
-                  className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+                  className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
                 >
                   {GUJARAT_DISTRICTS.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -161,13 +161,13 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
 
             {/* Taluka */}
             <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+              <label className="block text-sm font-bold text-stone-700 mb-1.5">
                 {getTranslation(currentLanguage, 'talukaLabel')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={talukaId}
                 onChange={(e) => handleTalukaChange(e.target.value)}
-                className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+                className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
               >
                 {availableTalukas.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -179,7 +179,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
 
             {/* Village */}
             <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+              <label className="block text-sm font-bold text-stone-700 mb-1.5">
                 {getTranslation(currentLanguage, 'villageLabel')} <span className="text-red-500">*</span>
               </label>
               <input
@@ -198,7 +198,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                   e.currentTarget.scrollIntoView({ block: 'center' });
                 }}
                 placeholder={getTranslation(currentLanguage, 'inVillage')}
-                className="scroll-mt-48 w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+                className="scroll-mt-48 w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
               />
               <datalist id="village-list">
                 {availableVillages.map(([name], index) => (
@@ -206,7 +206,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 ))}
               </datalist>
               {villageName.trim() && (
-                <p className="mt-1 text-[11px] text-stone-500">
+                <p className="mt-1 text-[13px] text-stone-500">
                   {censusVillage
                     ? getTranslation(currentLanguage, 'inPop').replace('{n}', censusVillage[1].toLocaleString('en-IN'))
                     : getTranslation(currentLanguage, 'inNoPop')}
@@ -216,7 +216,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
           </div>
 
           {/* Micro Location Info Pill */}
-          <div className="mt-4 p-3 bg-[#FAF9F6] rounded border border-stone-200 text-xs text-stone-600 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div className="mt-4 p-3 bg-[#FAF9F6] rounded border border-stone-200 text-sm text-stone-600 flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>
               <strong>{getTranslation(currentLanguage, 'inProduce')}:</strong> {localizeActivities(currentDistrictObj.marketCharacteristics.majorProduce, currentLanguage).join(', ')}
             </span>
@@ -226,14 +226,14 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
         {/* SECTION B: PROPOSED BUSINESS CATEGORY */}
         <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
-            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-sm">
               B
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
                 {getTranslation(currentLanguage, 'secBLabel')}
               </h3>
-              <p className="text-xs text-stone-500">
+              <p className="text-sm text-stone-500">
                 {getTranslation(currentLanguage, 'inB')}
               </p>
             </div>
@@ -258,10 +258,10 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-bold text-xs text-stone-900">{BUSINESS_LOCAL_TEXT[cat.key].name[currentLanguage]}</span>
+                    <span className="font-bold text-sm text-stone-900">{BUSINESS_LOCAL_TEXT[cat.key].name[currentLanguage]}</span>
                     {isSelected && <CheckCircle2 className="w-4 h-4 text-[#2D5A27]" />}
                   </div>
-                  <p className="text-[11px] text-stone-500 line-clamp-2 leading-relaxed">
+                  <p className="text-[13px] text-stone-500 line-clamp-2 leading-relaxed">
                     {BUSINESS_LOCAL_TEXT[cat.key].desc[currentLanguage]}
                   </p>
                 </button>
@@ -272,7 +272,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
           {/* Custom Category Input if 'other' is selected */}
           {businessCategory === 'other' && (
             <div className="mt-4">
-              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+              <label className="block text-sm font-bold text-stone-700 mb-1.5">
                 {getTranslation(currentLanguage, 'inCustom')}
               </label>
               <input
@@ -282,14 +282,14 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 onChange={(e) => setCustomCategoryName(e.target.value)}
                 placeholder={getTranslation(currentLanguage, 'inCustomEx')}
                 maxLength={80}
-                className="w-full bg-stone-50 border border-stone-300 rounded px-4 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
+                className="w-full bg-stone-50 border border-stone-300 rounded px-4 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
               />
             </div>
           )}
 
           {/* Optional competitor count, used for the competition level */}
           <div className="mt-5">
-            <label htmlFor="known-competitors" className="block text-xs font-bold text-stone-700 mb-1.5">
+            <label htmlFor="known-competitors" className="block text-sm font-bold text-stone-700 mb-1.5">
               {getTranslation(currentLanguage, 'inComp')}
             </label>
             <input
@@ -300,23 +300,23 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
               step="1"
               value={knownCompetitors}
               onChange={(e) => setKnownCompetitors(e.target.value)}
-              className="w-32 bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
+              className="w-32 bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
             />
-            <p className="mt-1 text-[11px] text-stone-500">{getTranslation(currentLanguage, 'inCompHelp')}</p>
+            <p className="mt-1 text-[13px] text-stone-500">{getTranslation(currentLanguage, 'inCompHelp')}</p>
           </div>
         </div>
 
         {/* SECTION C: AVAILABLE MARGIN CAPITAL */}
         <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
-            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-sm">
               C
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
                 {getTranslation(currentLanguage, 'secCLabel')}
               </h3>
-              <p className="text-xs text-stone-500">
+              <p className="text-sm text-stone-500">
                 {getTranslation(currentLanguage, 'marginHelpText')}
               </p>
             </div>
@@ -325,7 +325,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
           {/* Amount Input & Preset Buttons */}
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1.5">
+              <label className="block text-sm font-bold text-stone-700 mb-1.5">
                 {getTranslation(currentLanguage, 'marginCapitalLabel')} <span className="text-red-500">*</span>
               </label>
               <div className="relative">
@@ -347,13 +347,13 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
 
             {/* Quick Presets */}
             <div className="flex flex-wrap gap-2">
-              <span className="text-xs text-stone-500 self-center mr-1">{getTranslation(currentLanguage, 'inQuick')}</span>
+              <span className="text-sm text-stone-500 self-center mr-1">{getTranslation(currentLanguage, 'inQuick')}</span>
               {[5000, 10000, 15000, 30000, 50000, 100000, 200000, 500000].map((amt) => (
                 <button
                   key={amt}
                   type="button"
                   onClick={() => handlePresetCapital(amt)}
-                  className={`px-3 py-1.5 text-xs font-bold rounded border transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 text-sm font-bold rounded border transition-all cursor-pointer ${
                     availableMarginCapital === amt
                       ? 'bg-[#2D5A27] text-white border-[#2D5A27]'
                       : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'
@@ -365,23 +365,23 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
             </div>
 
             {/* Real-time Math Preview Box */}
-            <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded-xl p-4 text-xs">
-              <div className="text-[#2D5A27] font-bold mb-2 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
+            <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded-xl p-4 text-sm">
+              <div className="text-[#2D5A27] font-bold mb-2 flex items-center gap-1.5 uppercase tracking-wider text-[13px]">
                 <ShieldCheck className="w-4 h-4 text-[#2D5A27]" />
                 <span>{getTranslation(currentLanguage, 'inPreview')}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <span className="text-stone-500 block">{getTranslation(currentLanguage, 'finProjectCost')}</span>
-                  <span className="text-sm font-extrabold text-stone-900">{formatINR(previewProjectCost)}</span>
+                  <span className="text-base font-extrabold text-stone-900">{formatINR(previewProjectCost)}</span>
                 </div>
                 <div>
                   <span className="text-stone-500 block">{getTranslation(currentLanguage, 'loanWord')}</span>
-                  <span className="text-sm font-extrabold text-[#2D5A27]">{formatINR(previewMaxLoan)}</span>
+                  <span className="text-base font-extrabold text-[#2D5A27]">{formatINR(previewMaxLoan)}</span>
                 </div>
                 <div>
                   <span className="text-stone-500 block">{getTranslation(currentLanguage, 'finScheme')}</span>
-                  <span className="text-xs font-bold text-stone-800 block mt-0.5">{previewScheme}</span>
+                  <span className="text-sm font-bold text-stone-800 block mt-0.5">{previewScheme}</span>
                 </div>
               </div>
             </div>
@@ -391,14 +391,14 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
         {/* SECTION D: PREFERRED LANGUAGE */}
         <div className="bg-white rounded-xl border border-stone-200 border-t-2 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
-            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded bg-[#2D5A27] text-white flex items-center justify-center font-bold text-sm">
               D
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
                 {getTranslation(currentLanguage, 'secDLabel')}
               </h3>
-              <p className="text-xs text-stone-500">
+              <p className="text-sm text-stone-500">
                 {getTranslation(currentLanguage, 'inD')}
               </p>
             </div>
@@ -422,8 +422,8 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                       : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
                   }`}
                 >
-                  <div className="font-bold text-xs uppercase tracking-wider">{lang.label}</div>
-                  <div className={`text-[10px] mt-0.5 ${isSelected ? 'text-emerald-100' : 'text-stone-500'}`}>
+                  <div className="font-bold text-sm uppercase tracking-wider">{lang.label}</div>
+                  <div className={`text-[13px] mt-0.5 ${isSelected ? 'text-emerald-100' : 'text-stone-500'}`}>
                     {lang.sub}
                   </div>
                 </button>
@@ -436,7 +436,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
         <div className="pt-2">
           <button
             type="submit"
-            className="w-full py-4 px-6 rounded bg-[#F27D26] hover:brightness-110 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-md hover:scale-[1.005] transition-all cursor-pointer"
+            className="w-full py-4 px-6 rounded bg-[#F27D26] hover:brightness-110 text-white font-bold text-sm uppercase tracking-widest flex items-center justify-center gap-2 shadow-md hover:scale-[1.005] transition-all cursor-pointer"
           >
             <span>{getTranslation(selectedLanguage, 'btnGenerate')}</span>
             <ArrowRight className="w-5 h-5" />

@@ -38,10 +38,10 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
               <Scale className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
+              <h3 className="text-base font-bold uppercase tracking-wider text-stone-900">
                 {getTranslation(currentLanguage, 'btnCompareBusinesses')}
               </h3>
-              <p className="text-xs text-stone-600">
+              <p className="text-sm text-stone-600">
                 {formatLocation(input, currentLanguage)} • {formatINR(input.availableMarginCapital)}
               </p>
             </div>
@@ -57,7 +57,7 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
 
         {/* Content */}
         <div className="p-6 overflow-y-auto space-y-4">
-          <div className="bg-white border border-[#2D5A27]/20 border-l-4 border-l-[#2D5A27] rounded-lg p-3.5 text-xs text-stone-800 flex items-start gap-2.5 shadow-xs">
+          <div className="bg-white border border-[#2D5A27]/20 border-l-4 border-l-[#2D5A27] rounded-lg p-3.5 text-sm text-stone-800 flex items-start gap-2.5 shadow-xs">
             <Sparkles className="w-4 h-4 text-[#F27D26] shrink-0 mt-0.5" />
             <div>
               {getTranslation(currentLanguage, 'cmpNote')}
@@ -77,37 +77,37 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-stone-900">{item.label}</span>
+                        <span className="font-bold text-base text-stone-900">{item.label}</span>
                         {idx === 0 && (
-                          <span className="text-[9px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 bg-[#2D5A27] text-white rounded">
+                          <span className="text-[13px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 bg-[#2D5A27] text-white rounded">
                             {getTranslation(currentLanguage, 'cmpTop')}
                           </span>
                         )}
                       </div>
-                      <span className="text-xs font-bold text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded border border-[#2D5A27]/20">
+                      <span className="text-sm font-bold text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded border border-[#2D5A27]/20">
                         {item.overallScore}/100
                       </span>
                     </div>
 
-                    <p className="text-xs text-stone-600 mb-3 leading-relaxed">
+                    <p className="text-sm text-stone-600 mb-3 leading-relaxed">
                       {item.keyHighlight}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] bg-[#FAF9F6] p-2.5 rounded border border-stone-200 mb-3">
+                    <div className="grid grid-cols-2 gap-2 text-[13px] bg-[#FAF9F6] p-2.5 rounded border border-stone-200 mb-3">
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'finProjectCost')}</span>
+                        <span className="text-stone-500 block text-[13px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'finProjectCost')}</span>
                         <span className="font-bold text-stone-900">{formatINR(item.projectCost)}</span>
                       </div>
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'loanWord')}</span>
+                        <span className="text-stone-500 block text-[13px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'loanWord')}</span>
                         <span className="font-bold text-[#2D5A27]">{formatINR(item.maximumLoan)}</span>
                       </div>
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'cmpFit')}</span>
+                        <span className="text-stone-500 block text-[13px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'cmpFit')}</span>
                         <span className="font-semibold text-stone-800">{getTranslation(currentLanguage, `level${item.demandLevel}`)}</span>
                       </div>
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'cmpRisk')}</span>
+                        <span className="text-stone-500 block text-[13px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'cmpRisk')}</span>
                         <span className="font-semibold text-stone-800">{getTranslation(currentLanguage, `level${item.riskLevel}`)}</span>
                       </div>
                     </div>
@@ -118,7 +118,7 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
                       onSelectCategory(item.category);
                       onClose();
                     }}
-                    className="w-full py-2 text-xs font-bold uppercase tracking-wider rounded bg-[#2D5A27] hover:brightness-110 text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="w-full py-2 text-sm font-bold uppercase tracking-wider rounded bg-[#2D5A27] hover:brightness-110 text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <span>{getTranslation(currentLanguage, 'cmpOpen')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
         <div className="px-6 py-3 border-t border-stone-200 bg-white rounded-b-xl text-right">
           <button
             onClick={onClose}
-            className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-stone-700 hover:bg-stone-200 rounded border border-stone-300 transition-colors cursor-pointer"
+            className="px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-stone-700 hover:bg-stone-200 rounded border border-stone-300 transition-colors cursor-pointer"
           >
             {getTranslation(currentLanguage, 'closeWord')}
           </button>

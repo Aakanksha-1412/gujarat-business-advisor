@@ -16,34 +16,34 @@ export const MarketReachCard: React.FC<MarketReachCardProps> = ({ marketReach, c
           <Users className="w-4 h-4" />
         </div>
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
+          <h3 className="text-base font-bold uppercase tracking-wider text-stone-900">
             {getTranslation(currentLanguage, 'comp1Title')}
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-sm text-stone-600">
             {getTranslation(currentLanguage, 'c1Sub')}
           </p>
         </div>
       </div>
 
-      <div className="space-y-4 text-xs">
+      <div className="space-y-4 text-sm">
         {/* Estimated Reach */}
         <div className="bg-[#FAF9F6] p-3.5 rounded border border-stone-200">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-600 block mb-1">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-600 block mb-1">
             {getTranslation(currentLanguage, 'comp1Reach')}
           </span>
-          <p className="text-sm font-bold text-stone-900">
+          <p className="text-base font-bold text-stone-900">
             {marketReach.estimatedLocalReach}
           </p>
-          <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+          <div className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5" />
             <span>{getTranslation(currentLanguage, 'comp1Radius')}: {marketReach.coverageRadiusKm}</span>
           </div>
-          <p className="mt-2 text-[11px] text-stone-500 leading-relaxed">{getTranslation(currentLanguage, 'c1Note')}</p>
+          <p className="mt-2 text-[13px] text-stone-500 leading-relaxed">{getTranslation(currentLanguage, 'c1Note')}</p>
         </div>
 
         {/* Target Customers */}
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-800 block mb-2">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-800 block mb-2">
             {getTranslation(currentLanguage, 'comp1Target')}
           </span>
           <ul className="space-y-2">
@@ -58,7 +58,7 @@ export const MarketReachCard: React.FC<MarketReachCardProps> = ({ marketReach, c
 
         {/* Distribution Channels */}
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-800 block mb-2 flex items-center gap-1.5">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-800 block mb-2 flex items-center gap-1.5">
             <Truck className="w-3.5 h-3.5 text-stone-600" />
             <span>{getTranslation(currentLanguage, 'comp1Channels')}</span>
           </span>

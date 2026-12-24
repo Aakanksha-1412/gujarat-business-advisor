@@ -43,14 +43,14 @@ export const AskAdvisorCard: React.FC<AskAdvisorCardProps> = ({ input, currentLa
           <MessageCircle className="w-4 h-4" />
         </div>
         <div>
-          <h3 className="text-sm font-bold text-stone-900">{t('askTitle')}</h3>
-          <p className="text-xs text-stone-600">{t('askDesc')}</p>
+          <h3 className="text-base font-bold text-stone-900">{t('askTitle')}</h3>
+          <p className="text-sm text-stone-600">{t('askDesc')}</p>
         </div>
       </div>
 
       <div className="space-y-3" aria-live="polite">
         {exchanges.map((item, idx) => (
-          <div key={idx} className="text-sm">
+          <div key={idx} className="text-base">
             <p className="font-bold text-stone-900 mb-1">{item.question}</p>
             <p
               className={`p-3 rounded border whitespace-pre-line leading-relaxed ${
@@ -70,7 +70,7 @@ export const AskAdvisorCard: React.FC<AskAdvisorCardProps> = ({ input, currentLa
             type="button"
             disabled={loading}
             onClick={() => ask(t(key))}
-            className="px-3 py-1.5 text-xs rounded border border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-700 cursor-pointer disabled:opacity-50"
+            className="px-3 py-1.5 text-sm rounded border border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-700 cursor-pointer disabled:opacity-50"
           >
             {t(key)}
           </button>
@@ -91,12 +91,12 @@ export const AskAdvisorCard: React.FC<AskAdvisorCardProps> = ({ input, currentLa
           onChange={(e) => setQuestion(e.target.value)}
           placeholder={t('askPlaceholder')}
           aria-label={t('askPlaceholder')}
-          className="flex-1 min-w-0 bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
+          className="flex-1 min-w-0 bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-base text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
         />
         <button
           type="submit"
           disabled={loading || !question.trim()}
-          className="px-4 py-2.5 rounded bg-[#F27D26] hover:brightness-110 text-white text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50"
+          className="px-4 py-2.5 rounded bg-[#F27D26] hover:brightness-110 text-white text-sm font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           <span>{t('askButton')}</span>

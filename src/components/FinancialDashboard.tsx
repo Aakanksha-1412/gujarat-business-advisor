@@ -51,26 +51,26 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-stone-200">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-[#2D5A27] text-white rounded">
+            <span className="px-2 py-0.5 text-[13px] font-bold uppercase tracking-widest bg-[#2D5A27] text-white rounded">
               {getTranslation(currentLanguage, 'fTag')}
             </span>
-            <span className="text-xs font-semibold text-stone-500">
+            <span className="text-sm font-semibold text-stone-500">
               {getTranslation(currentLanguage, 'fFormula')}
             </span>
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-stone-900 mt-1">
             {getTranslation(currentLanguage, 'finTitle')}
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-sm text-stone-600">
             {getTranslation(currentLanguage, 'finSubtitle')}
           </p>
         </div>
 
         <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded px-4 py-2 text-right shrink-0">
-          <span className="text-[10px] font-bold text-[#2D5A27] uppercase tracking-wider block">
+          <span className="text-[13px] font-bold text-[#2D5A27] uppercase tracking-wider block">
             {getTranslation(currentLanguage, 'finScheme')}
           </span>
-          <span className="text-sm font-extrabold text-stone-900">
+          <span className="text-base font-extrabold text-stone-900">
             {t(schemeCategory === 'Micro Finance Scheme' ? 'schemeMicro' : 'schemeTerm')}
           </span>
         </div>
@@ -80,39 +80,39 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         {/* Your Contribution (10%) */}
         <div className="bg-[#FAF9F6] border border-stone-200 rounded-xl p-4">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-stone-500 block mb-1">
+          <span className="text-[13px] font-bold uppercase tracking-widest text-stone-500 block mb-1">
             {getTranslation(currentLanguage, 'finYourContrib')}
           </span>
           <div className="text-2xl font-extrabold text-stone-900">
             {formatINR(ownContribution)}
           </div>
-          <span className="text-[11px] text-stone-500 mt-1 block">
+          <span className="text-[13px] text-stone-500 mt-1 block">
             {getTranslation(currentLanguage, 'fOwn')}
           </span>
         </div>
 
         {/* Feasible Project Cost */}
         <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded-xl p-4">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#2D5A27] block mb-1">
+          <span className="text-[13px] font-bold uppercase tracking-widest text-[#2D5A27] block mb-1">
             {getTranslation(currentLanguage, 'finProjectCost')}
           </span>
           <div className="text-2xl font-extrabold text-stone-900">
             {formatINR(feasibleProjectCost)}
           </div>
-          <span className="text-[11px] text-stone-600 mt-1 block">
+          <span className="text-[13px] text-stone-600 mt-1 block">
             {getTranslation(currentLanguage, 'fCost')}
           </span>
         </div>
 
         {/* Maximum Loan (90%) */}
         <div className="bg-[#2D5A27]/5 border-2 border-[#2D5A27] rounded-xl p-4">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#2D5A27] block mb-1">
+          <span className="text-[13px] font-bold uppercase tracking-widest text-[#2D5A27] block mb-1">
             {getTranslation(currentLanguage, 'finMaxLoan')}
           </span>
           <div className="text-2xl font-extrabold text-[#2D5A27]">
             {formatINR(maximumLoan)}
           </div>
-          <span className="text-[11px] text-[#2D5A27] font-bold mt-1 block">
+          <span className="text-[13px] text-[#2D5A27] font-bold mt-1 block">
             {t(fundingShortfall > 0 ? 'fLimit' : 'fNinety')} • {t(schemeCategory === 'Micro Finance Scheme' ? 'schemeMicro' : 'schemeTerm')}
           </span>
         </div>
@@ -120,7 +120,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
 
       {/* Scheme limit notice */}
       {(fundingShortfall > 0 || surplusMargin > 0) && (
-        <div className="bg-[#F27D26]/5 border border-[#F27D26]/30 rounded-xl p-4 mb-6 text-xs text-stone-800">
+        <div className="bg-[#F27D26]/5 border border-[#F27D26]/30 rounded-xl p-4 mb-6 text-sm text-stone-800">
           {fundingShortfall > 0
             ? t('finShortfall')
                 .replace('{loan}', formatINR(maximumLoan))
@@ -133,9 +133,9 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
       )}
 
       {/* Loan Terms Summary Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#FAF9F6] rounded-xl border border-stone-200 mb-6 text-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#FAF9F6] rounded-xl border border-stone-200 mb-6 text-sm">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-500 block">
             {getTranslation(currentLanguage, 'finInterest')}
           </span>
           <span className="text-base font-extrabold text-stone-900">
@@ -144,7 +144,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         </div>
 
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-500 block">
             {getTranslation(currentLanguage, 'finTenure')}
           </span>
           <span className="text-base font-extrabold text-stone-900">
@@ -153,7 +153,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         </div>
 
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-500 block">
             {getTranslation(currentLanguage, 'finMoratorium')}
           </span>
           <span className="text-base font-extrabold text-[#2D5A27]">
@@ -162,7 +162,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         </div>
 
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-500 block">
             {getTranslation(currentLanguage, 'finEmi')}
           </span>
           <span className="text-base font-extrabold text-stone-900">
@@ -172,10 +172,10 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
       </div>
 
       {/* Moratorium Explanation Banner */}
-      <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded-xl p-4 mb-6 text-xs text-stone-800 flex items-start gap-3">
+      <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded-xl p-4 mb-6 text-sm text-stone-800 flex items-start gap-3">
         <ShieldCheck className="w-5 h-5 text-[#2D5A27] shrink-0 mt-0.5" />
         <div>
-          <span className="font-bold block text-[#2D5A27] uppercase tracking-wider text-[11px] mb-0.5">
+          <span className="font-bold block text-[#2D5A27] uppercase tracking-wider text-[13px] mb-0.5">
             {t('finMoratorium')}: {moratoriumMonths} {t('monthsWord')}
           </span>
           {t('fMoratorium')
@@ -188,8 +188,8 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
 
       {/* Working Capital & Operating Costs */}
       <div className="border border-stone-200 rounded-xl p-4 sm:p-5 mb-6">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3">{t('finCostsTitle')}</h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <h4 className="text-sm font-bold uppercase tracking-wider text-stone-900 mb-3">{t('finCostsTitle')}</h4>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
           {[
             ['finEquipment', equipmentCost],
             ['finWorkingCapital', workingCapital],
@@ -197,12 +197,12 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             ['finMonthlyNeed', monthlyCashNeedAfterMoratorium],
           ].map(([key, amount]) => (
             <div key={key} className="bg-[#FAF9F6] border border-stone-200 rounded p-3">
-              <span className="text-[11px] font-semibold text-stone-600 block mb-1">{t(String(key))}</span>
+              <span className="text-[13px] font-semibold text-stone-600 block mb-1">{t(String(key))}</span>
               <span className="text-base font-extrabold text-stone-900">{formatINR(amount)}</span>
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-stone-500 mt-3 leading-relaxed">
+        <p className="text-[13px] text-stone-500 mt-3 leading-relaxed">
           {t('finCostsNote').replace('{months}', String(moratoriumMonths))}
         </p>
       </div>
@@ -212,11 +212,11 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-[#2D5A27]" />
-            <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-stone-900">
               {getTranslation(currentLanguage, 'finRepaymentTitle')}
             </h4>
           </div>
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex items-center gap-3 text-sm">
             <span className="text-stone-600">
               {t('fTotInt')}: <strong className="text-stone-900">{formatINR(totalInterestPayable)}</strong>
             </span>
@@ -231,13 +231,13 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         <div className="h-56 w-full mb-4">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-              <XAxis dataKey="name" stroke="#78716c" fontSize={11} />
-              <YAxis stroke="#78716c" fontSize={11} tickFormatter={(val) => `₹${val / 1000}k`} />
+              <XAxis dataKey="name" stroke="#78716c" fontSize={13} />
+              <YAxis stroke="#78716c" fontSize={13} tickFormatter={(val) => `₹${val / 1000}k`} />
               <Tooltip
                 formatter={(val: any) => formatINR(Number(val))}
-                contentStyle={{ backgroundColor: '#ffffff', borderRadius: '4px', border: '1px solid #e7e5e4', fontSize: '12px' }}
+                contentStyle={{ backgroundColor: '#ffffff', borderRadius: '4px', border: '1px solid #e7e5e4', fontSize: '14px' }}
               />
-              <Legend wrapperStyle={{ fontSize: '12px' }} />
+              <Legend wrapperStyle={{ fontSize: '14px' }} />
               <Bar dataKey="principal" name={t('principal')} fill="#2D5A27" radius={[2, 2, 0, 0]} />
               <Bar dataKey="interest" name={t('interest')} fill="#F27D26" radius={[2, 2, 0, 0]} />
             </BarChart>
@@ -246,8 +246,8 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
 
         {/* Yearly Table */}
         <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left">
-            <thead className="bg-stone-100 text-stone-700 font-bold uppercase tracking-wider text-[10px]">
+          <table className="w-full text-sm text-left">
+            <thead className="bg-stone-100 text-stone-700 font-bold uppercase tracking-wider text-[13px]">
               <tr>
                 <th className="py-2 px-3">{getTranslation(currentLanguage, 'year')}</th>
                 <th className="py-2 px-3">{getTranslation(currentLanguage, 'principal')}</th>
@@ -270,11 +270,11 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
 
         {/* Quarterly Table */}
         <div className="mt-6">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900">{t('finQuarterlyTitle')}</h4>
-          <p className="text-[11px] text-stone-500 mt-0.5 mb-2">{t('finQuarterlyNote')}</p>
+          <h4 className="text-sm font-bold uppercase tracking-wider text-stone-900">{t('finQuarterlyTitle')}</h4>
+          <p className="text-[13px] text-stone-500 mt-0.5 mb-2">{t('finQuarterlyNote')}</p>
           <div className="max-h-80 overflow-auto border border-stone-200 rounded">
-            <table className="w-full text-xs text-left">
-              <thead className="bg-stone-100 text-stone-700 sticky top-0 font-bold uppercase tracking-wider text-[10px]">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-stone-100 text-stone-700 sticky top-0 font-bold uppercase tracking-wider text-[13px]">
                 <tr>
                   <th className="py-2 px-3">{t('finQuarter')}</th>
                   <th className="py-2 px-3">{t('finPhase')}</th>
@@ -304,20 +304,20 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         <div className="mt-4 pt-3 border-t border-stone-200 flex items-center justify-between">
           <button
             onClick={() => setShowMonthlySchedule(!showMonthlySchedule)}
-            className="text-xs font-bold text-[#2D5A27] hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-sm font-bold text-[#2D5A27] hover:underline flex items-center gap-1 cursor-pointer"
           >
             <span>{t(showMonthlySchedule ? 'fHide' : 'fShow')}</span>
             {showMonthlySchedule ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
-          <span className="text-[11px] text-stone-500 italic">
+          <span className="text-[13px] text-stone-500 italic">
             {getTranslation(currentLanguage, 'finAmortizationNote')}
           </span>
         </div>
 
         {showMonthlySchedule && (
           <div className="mt-3 max-h-60 overflow-y-auto border border-stone-200 rounded">
-            <table className="w-full text-[11px] text-left">
-              <thead className="bg-stone-100 text-stone-700 sticky top-0 font-semibold uppercase tracking-wider text-[10px]">
+            <table className="w-full text-[13px] text-left">
+              <thead className="bg-stone-100 text-stone-700 sticky top-0 font-semibold uppercase tracking-wider text-[13px]">
                 <tr>
                   <th className="p-2">{t('month')}</th>
                   <th className="p-2">{t('finPhase')}</th>
@@ -333,11 +333,11 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
                     <td className="p-2 font-medium">{m.month}</td>
                     <td className="p-2">
                       {m.isMoratorium ? (
-                        <span className="text-[#F27D26] font-bold text-[10px] bg-[#F27D26]/10 px-1.5 py-0.5 rounded border border-[#F27D26]/20">
+                        <span className="text-[#F27D26] font-bold text-[13px] bg-[#F27D26]/10 px-1.5 py-0.5 rounded border border-[#F27D26]/20">
                           {t('finPhaseMoratorium')}
                         </span>
                       ) : (
-                        <span className="text-[#2D5A27] font-semibold text-[10px]">{t('finPhaseRepayment')}</span>
+                        <span className="text-[#2D5A27] font-semibold text-[13px]">{t('finPhaseRepayment')}</span>
                       )}
                     </td>
                     <td className="p-2">{formatINR(m.principal)}</td>

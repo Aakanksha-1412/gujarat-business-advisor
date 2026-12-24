@@ -16,29 +16,29 @@ export const OpportunityCard: React.FC<OpportunityCardProps> = ({ opportunity, c
           <TrendingUp className="w-4 h-4" />
         </div>
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
+          <h3 className="text-base font-bold uppercase tracking-wider text-stone-900">
             {getTranslation(currentLanguage, 'comp2Title')}
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-sm text-stone-600">
             {getTranslation(currentLanguage, 'c2Sub')}
           </p>
         </div>
       </div>
 
-      <div className="space-y-4 text-xs">
+      <div className="space-y-4 text-sm">
         {/* Potential Demand */}
         <div className="bg-[#FAF9F6] p-3.5 rounded border border-stone-200">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A27] block mb-1">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-[#2D5A27] block mb-1">
             {getTranslation(currentLanguage, 'comp2Demand')}
           </span>
-          <p className="text-sm font-semibold text-stone-900 leading-relaxed">
+          <p className="text-base font-semibold text-stone-900 leading-relaxed">
             {opportunity.potentialDemand}
           </p>
         </div>
 
         {/* Underserved Needs */}
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-800 block mb-2 flex items-center gap-1.5">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-800 block mb-2 flex items-center gap-1.5">
             <Target className="w-3.5 h-3.5 text-[#2D5A27]" />
             <span>{getTranslation(currentLanguage, 'comp2Underserved')}</span>
           </span>
@@ -55,11 +55,11 @@ export const OpportunityCard: React.FC<OpportunityCardProps> = ({ opportunity, c
         {/* Highlights */}
         {opportunity.localOpportunityHighlights && (
           <div className="bg-[#FAF9F6] p-3 rounded border border-stone-200 text-stone-700">
-            <div className="flex items-center gap-1.5 font-bold text-stone-900 mb-1 text-[10px] uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 font-bold text-stone-900 mb-1 text-[13px] uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
               <span>{getTranslation(currentLanguage, 'comp2Highlights')}</span>
             </div>
-            <p className="text-xs leading-relaxed text-stone-700">{opportunity.localOpportunityHighlights}</p>
+            <p className="text-sm leading-relaxed text-stone-700">{opportunity.localOpportunityHighlights}</p>
           </div>
         )}
       </div>

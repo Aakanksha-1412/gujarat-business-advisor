@@ -16,19 +16,19 @@ export const ThreatsCard: React.FC<ThreatsCardProps> = ({ threats, currentLangua
           <ShieldAlert className="w-4 h-4" />
         </div>
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900">
+          <h3 className="text-base font-bold uppercase tracking-wider text-stone-900">
             {getTranslation(currentLanguage, 'comp4Title')}
           </h3>
-          <p className="text-xs text-stone-600">
+          <p className="text-sm text-stone-600">
             {getTranslation(currentLanguage, 'c4Sub')}
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         {/* Supply Chain */}
         <div className="bg-[#FAF9F6] p-3.5 rounded border border-stone-200">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
             <RefreshCw className="w-3.5 h-3.5 text-stone-600" />
             <span>{getTranslation(currentLanguage, 'threatSupply')}</span>
           </span>
@@ -44,7 +44,7 @@ export const ThreatsCard: React.FC<ThreatsCardProps> = ({ threats, currentLangua
 
         {/* Seasonal */}
         <div className="bg-[#FAF9F6] p-3.5 rounded border border-stone-200">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
             <Sun className="w-3.5 h-3.5 text-[#F27D26]" />
             <span>{getTranslation(currentLanguage, 'threatSeasonal')}</span>
           </span>
@@ -60,7 +60,7 @@ export const ThreatsCard: React.FC<ThreatsCardProps> = ({ threats, currentLangua
 
         {/* Competition */}
         <div className="bg-[#FAF9F6] p-3.5 rounded border border-stone-200">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
             <Users2 className="w-3.5 h-3.5 text-stone-600" />
             <span>{getTranslation(currentLanguage, 'threatCompetition')}</span>
           </span>
@@ -76,7 +76,7 @@ export const ThreatsCard: React.FC<ThreatsCardProps> = ({ threats, currentLangua
 
         {/* Operational */}
         <div className="bg-[#FAF9F6] p-3.5 rounded border border-stone-200">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
+          <span className="text-[13px] font-bold uppercase tracking-wider text-stone-900 mb-2 flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-stone-600" />
             <span>{getTranslation(currentLanguage, 'threatOperational')}</span>
           </span>
