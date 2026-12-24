@@ -63,14 +63,14 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
                 {displayVerdict}
               </span>
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded border border-[#2D5A27]/20">
-                P11 Advisory Score
+                {getTranslation(currentLanguage, 'scTag')}
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-stone-900">
               {getTranslation(currentLanguage, 'feasibilityScoreTitle')}
             </h3>
             <p className="text-xs text-stone-600 max-w-md">
-              Synthesized from local consumer density, supply clusters, financial margin fit, and seasonal volatility.
+              {getTranslation(currentLanguage, 'scSub')}
             </p>
           </div>
         </div>
@@ -79,9 +79,9 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({ scores, currentL
         <div className="bg-[#FAF9F6] border border-stone-200 rounded p-3 text-[11px] text-stone-600 max-w-xs text-left">
           <div className="flex items-center gap-1 font-bold text-stone-900 mb-1 uppercase tracking-wider text-[10px]">
             <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
-            <span>Prototype Design Enhancement</span>
+            <span>{getTranslation(currentLanguage, 'scNoteTitle')}</span>
           </div>
-          Weighted multi-criteria score modeled for this hackathon assistant to illustrate feasibility interpretability.
+          {getTranslation(currentLanguage, 'scNote')}
         </div>
       </div>
 

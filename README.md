@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Gujarat Business Advisor
 
-# Run and deploy your AI Studio app
+A hackathon prototype for problem statement P11. It helps first-time village entrepreneurs in Gujarat check a business idea and plan a loan, in English, Gujarati and Hindi.
 
-This contains everything you need to run your app locally.
+**Live site:** https://gujarat-business-advisor.vercel.app
 
-View your app in AI Studio: https://ai.studio/apps/d45e525e-81f2-4cc3-a9b2-d0420a4c3403
+## What it does
 
-## Run Locally
+- Takes a village, a business and the user's own money.
+- Calculates project cost, loan, EMI, moratorium and quarterly payments with fixed P11 rules (no AI).
+- Creates a six-part study: market reach, opportunities, SWOT, threats, competitors and pricing.
+- Answers questions about the report with Gemini.
 
-**Prerequisites:**  Node.js
+## What to know
 
+- Village populations are from Census 2011. The 5 km and 10 km figures are estimates from taluka density.
+- Price ranges, local industries, purchasing power and cost shares are planning assumptions. Confirm them locally.
+- The score uses this prototype's own weights. It is not a bank or credit score.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Run locally
+
+You need Node.js.
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and add your `GEMINI_API_KEY`. Without a key, the app still gives the calculated report.
+3. `npm run dev`, then open http://localhost:3000
+
+## Data sources
+
+[census2011.co.in](https://www.census2011.co.in) (village populations), [villageinfo.in](https://villageinfo.in) (taluka totals), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (mapped shops)

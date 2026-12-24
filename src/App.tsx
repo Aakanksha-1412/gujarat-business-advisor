@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { UserInputFormState, FeasibilityReport, Language, BusinessCategoryKey } from './types';
 import { AiService } from './services/aiService';
 import { Navbar } from './components/Navbar';
@@ -16,7 +16,7 @@ export default function App() {
   const [formData, setFormData] = useState<UserInputFormState>({
     district: 'Anand',
     taluka: 'Anand',
-    village: 'Mogri',
+    village: 'Mogar',
     availableMarginCapital: 100000,
     businessCategory: 'dairy',
     language: 'en',
@@ -25,8 +25,11 @@ export default function App() {
   const [isHowItWorksOpen, setIsHowItWorksOpen] = useState(false);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
 
+  const latestRequest = useRef(0);
+
   // Trigger analysis for a given form payload
   const handleRunAnalysis = async (input: UserInputFormState) => {
+    const request = ++latestRequest.current;
     setFormData(input);
     setCurrentLanguage(input.language);
     setCurrentView('loading');
@@ -34,6 +37,7 @@ export default function App() {
 
     try {
       const generatedReport = await AiService.generateFeasibilityReport(input);
+      if (request !== latestRequest.current) return; // a newer request has replaced this one
       setReport(generatedReport);
       setCurrentView('results');
     } catch (error) {
@@ -47,7 +51,7 @@ export default function App() {
     const demoPayload: UserInputFormState = {
       district: 'Anand',
       taluka: 'Anand',
-      village: 'Mogri',
+      village: 'Mogar',
       availableMarginCapital: 100000,
       businessCategory: 'dairy',
       language: currentLanguage,
@@ -60,6 +64,8 @@ export default function App() {
     const updatedForm: UserInputFormState = {
       ...formData,
       businessCategory: category as BusinessCategoryKey,
+      // The old count was for a different business
+      knownCompetitors: undefined,
     };
     handleRunAnalysis(updatedForm);
   };
@@ -70,10 +76,12 @@ export default function App() {
       <Navbar
         currentLanguage={currentLanguage}
         onLanguageChange={(lang) => {
+          if (lang === currentLanguage) return;
+          const updatedForm = { ...formData, language: lang };
           setCurrentLanguage(lang);
-          if (formData) {
-            setFormData({ ...formData, language: lang });
-          }
+          setFormData(updatedForm);
+          // The report text is written in one language, so create it again
+          if (currentView === 'results' || currentView === 'loading') handleRunAnalysis(updatedForm);
         }}
         onOpenHowItWorks={() => setIsHowItWorksOpen(true)}
         onOpenCompare={() => setIsCompareOpen(true)}
@@ -115,6 +123,7 @@ export default function App() {
         {currentView === 'results' && report && (
           <ResultsDashboardView
             report={report}
+            input={formData}
             currentLanguage={currentLanguage}
             onEditInputs={() => {
               setCurrentView('form');
@@ -136,10 +145,7 @@ export default function App() {
       <CompareBusinessModal
         isOpen={isCompareOpen}
         onClose={() => setIsCompareOpen(false)}
-        district={formData.district || 'Anand'}
-        taluka={formData.taluka || 'Anand'}
-        village={formData.village || 'Mogri'}
-        capital={formData.availableMarginCapital || 100000}
+        input={formData}
         currentLanguage={currentLanguage}
         onSelectCategory={handleSelectCategoryFromCompare}
       />

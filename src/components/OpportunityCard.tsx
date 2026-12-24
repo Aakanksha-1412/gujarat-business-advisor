@@ -20,7 +20,7 @@ export const OpportunityCard: React.FC<OpportunityCardProps> = ({ opportunity, c
             {getTranslation(currentLanguage, 'comp2Title')}
           </h3>
           <p className="text-xs text-stone-600">
-            Local demand dynamics, underserved gaps, and growth vectors
+            {getTranslation(currentLanguage, 'c2Sub')}
           </p>
         </div>
       </div>

@@ -14,11 +14,15 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
   const [showMonthlySchedule, setShowMonthlySchedule] = useState(false);
 
   const {
-    availableMarginCapital,
     feasibleProjectCost,
     maximumLoan,
     ownContribution,
-    schemeName,
+    fundingShortfall,
+    surplusMargin,
+    equipmentCost,
+    workingCapital,
+    monthlyOperatingBudget,
+    monthlyCashNeedAfterMoratorium,
     schemeCategory,
     interestRatePercent,
     tenureYears,
@@ -28,15 +32,17 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
     totalInterestPayable,
     totalPayment,
     amortizationSchedule,
+    quarterlySchedule,
     monthlySampleSchedule,
   } = financialPlan;
 
+  const t = (key: string) => getTranslation(currentLanguage, key);
+
   // Chart data for yearly amortization
   const chartData = amortizationSchedule.map((item) => ({
-    name: `Yr ${item.year}`,
-    Principal: item.principalPaid,
-    Interest: item.interestPaid,
-    Remaining: item.remainingBalance,
+    name: `${t('year')} ${item.year}`,
+    principal: item.principalPaid,
+    interest: item.interestPaid,
   }));
 
   return (
@@ -46,10 +52,10 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-[#2D5A27] text-white rounded">
-              P11 DETERMINISTIC ENGINE
+              {getTranslation(currentLanguage, 'fTag')}
             </span>
             <span className="text-xs font-semibold text-stone-500">
-              Formula: Project Cost = Capital ÷ 0.10 • Loan = 90%
+              {getTranslation(currentLanguage, 'fFormula')}
             </span>
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-stone-900 mt-1">
@@ -65,7 +71,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             {getTranslation(currentLanguage, 'finScheme')}
           </span>
           <span className="text-sm font-extrabold text-stone-900">
-            {schemeName}
+            {t(schemeCategory === 'Micro Finance Scheme' ? 'schemeMicro' : 'schemeTerm')}
           </span>
         </div>
       </div>
@@ -81,7 +87,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             {formatINR(ownContribution)}
           </div>
           <span className="text-[11px] text-stone-500 mt-1 block">
-            Your Margin Capital (~10% Equity)
+            {getTranslation(currentLanguage, 'fOwn')}
           </span>
         </div>
 
@@ -94,7 +100,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             {formatINR(feasibleProjectCost)}
           </div>
           <span className="text-[11px] text-stone-600 mt-1 block">
-            Capital ÷ 0.10 (Equipment + Working Capital)
+            {getTranslation(currentLanguage, 'fCost')}
           </span>
         </div>
 
@@ -107,10 +113,24 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             {formatINR(maximumLoan)}
           </div>
           <span className="text-[11px] text-[#2D5A27] font-bold mt-1 block">
-            90% Loan under {schemeCategory}
+            {t(fundingShortfall > 0 ? 'fLimit' : 'fNinety')} • {t(schemeCategory === 'Micro Finance Scheme' ? 'schemeMicro' : 'schemeTerm')}
           </span>
         </div>
       </div>
+
+      {/* Scheme limit notice */}
+      {(fundingShortfall > 0 || surplusMargin > 0) && (
+        <div className="bg-[#F27D26]/5 border border-[#F27D26]/30 rounded-xl p-4 mb-6 text-xs text-stone-800">
+          {fundingShortfall > 0
+            ? t('finShortfall')
+                .replace('{loan}', formatINR(maximumLoan))
+                .replace('{amount}', formatINR(fundingShortfall))
+            : t('finSurplus')
+                .replace('{cost}', formatINR(feasibleProjectCost))
+                .replace('{own}', formatINR(ownContribution))
+                .replace('{amount}', formatINR(surplusMargin))}
+        </div>
+      )}
 
       {/* Loan Terms Summary Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#FAF9F6] rounded-xl border border-stone-200 mb-6 text-xs">
@@ -119,7 +139,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             {getTranslation(currentLanguage, 'finInterest')}
           </span>
           <span className="text-base font-extrabold text-stone-900">
-            {interestRatePercent}% p.a.
+            {interestRatePercent}% {t('perYear')}
           </span>
         </div>
 
@@ -128,7 +148,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             {getTranslation(currentLanguage, 'finTenure')}
           </span>
           <span className="text-base font-extrabold text-stone-900">
-            {tenureYears} Years ({tenureYears * 12} Mos)
+            {tenureYears} {t('yearsWord')}
           </span>
         </div>
 
@@ -137,7 +157,7 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             {getTranslation(currentLanguage, 'finMoratorium')}
           </span>
           <span className="text-base font-extrabold text-[#2D5A27]">
-            {moratoriumMonths} Months
+            {moratoriumMonths} {t('monthsWord')}
           </span>
         </div>
 
@@ -156,13 +176,35 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
         <ShieldCheck className="w-5 h-5 text-[#2D5A27] shrink-0 mt-0.5" />
         <div>
           <span className="font-bold block text-[#2D5A27] uppercase tracking-wider text-[11px] mb-0.5">
-            Moratorium Benefit ({moratoriumMonths} Months Grace Period)
+            {t('finMoratorium')}: {moratoriumMonths} {t('monthsWord')}
           </span>
-          During the initial {moratoriumMonths} months of business setup, you only service simple interest of approx.{' '}
-          <strong className="text-stone-900 font-bold">{formatINR(monthlyInterestDuringMoratorium)}/month</strong>. Full
-          principal EMI of <strong className="text-[#2D5A27] font-bold">{formatINR(monthlyEmiPostMoratorium)}/month</strong> starts
-          only in Month {moratoriumMonths + 1} when your venture produces steady revenue.
+          {t('fMoratorium')
+            .replace('{months}', String(moratoriumMonths))
+            .replace('{interest}', formatINR(monthlyInterestDuringMoratorium))
+            .replace('{emi}', formatINR(monthlyEmiPostMoratorium))
+            .replace('{start}', String(moratoriumMonths + 1))}
         </div>
+      </div>
+
+      {/* Working Capital & Operating Costs */}
+      <div className="border border-stone-200 rounded-xl p-4 sm:p-5 mb-6">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3">{t('finCostsTitle')}</h4>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          {[
+            ['finEquipment', equipmentCost],
+            ['finWorkingCapital', workingCapital],
+            ['finOperating', monthlyOperatingBudget],
+            ['finMonthlyNeed', monthlyCashNeedAfterMoratorium],
+          ].map(([key, amount]) => (
+            <div key={key} className="bg-[#FAF9F6] border border-stone-200 rounded p-3">
+              <span className="text-[11px] font-semibold text-stone-600 block mb-1">{t(String(key))}</span>
+              <span className="text-base font-extrabold text-stone-900">{formatINR(amount)}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] text-stone-500 mt-3 leading-relaxed">
+          {t('finCostsNote').replace('{months}', String(moratoriumMonths))}
+        </p>
       </div>
 
       {/* Amortization Chart & Schedule Table */}
@@ -176,11 +218,11 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
           </div>
           <div className="flex items-center gap-3 text-xs">
             <span className="text-stone-600">
-              Total Interest: <strong className="text-stone-900">{formatINR(totalInterestPayable)}</strong>
+              {t('fTotInt')}: <strong className="text-stone-900">{formatINR(totalInterestPayable)}</strong>
             </span>
             <span className="text-stone-300">|</span>
             <span className="text-stone-600">
-              Total Outflow: <strong className="text-[#2D5A27]">{formatINR(totalPayment)}</strong>
+              {t('fTotPay')}: <strong className="text-[#2D5A27]">{formatINR(totalPayment)}</strong>
             </span>
           </div>
         </div>
@@ -196,8 +238,8 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
                 contentStyle={{ backgroundColor: '#ffffff', borderRadius: '4px', border: '1px solid #e7e5e4', fontSize: '12px' }}
               />
               <Legend wrapperStyle={{ fontSize: '12px' }} />
-              <Bar dataKey="Principal" fill="#2D5A27" radius={[2, 2, 0, 0]} />
-              <Bar dataKey="Interest" fill="#F27D26" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="principal" name={t('principal')} fill="#2D5A27" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="interest" name={t('interest')} fill="#F27D26" radius={[2, 2, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -208,15 +250,15 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             <thead className="bg-stone-100 text-stone-700 font-bold uppercase tracking-wider text-[10px]">
               <tr>
                 <th className="py-2 px-3">{getTranslation(currentLanguage, 'year')}</th>
-                <th className="py-2 px-3">{getTranslation(currentLanguage, 'principal')} Paid</th>
-                <th className="py-2 px-3">{getTranslation(currentLanguage, 'interest')} Paid</th>
-                <th className="py-2 px-3">Closing {getTranslation(currentLanguage, 'balance')}</th>
+                <th className="py-2 px-3">{getTranslation(currentLanguage, 'principal')}</th>
+                <th className="py-2 px-3">{getTranslation(currentLanguage, 'interest')}</th>
+                <th className="py-2 px-3">{getTranslation(currentLanguage, 'balance')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-200 text-stone-800">
               {amortizationSchedule.map((row) => (
                 <tr key={row.year} className="hover:bg-stone-50 transition-colors">
-                  <td className="py-2 px-3 font-bold text-stone-900">Year {row.year}</td>
+                  <td className="py-2 px-3 font-bold text-stone-900">{row.year}</td>
                   <td className="py-2 px-3 text-[#2D5A27] font-bold">{formatINR(row.principalPaid)}</td>
                   <td className="py-2 px-3 text-[#F27D26] font-semibold">{formatINR(row.interestPaid)}</td>
                   <td className="py-2 px-3 font-medium text-stone-700">{formatINR(row.remainingBalance)}</td>
@@ -226,13 +268,45 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
           </table>
         </div>
 
+        {/* Quarterly Table */}
+        <div className="mt-6">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900">{t('finQuarterlyTitle')}</h4>
+          <p className="text-[11px] text-stone-500 mt-0.5 mb-2">{t('finQuarterlyNote')}</p>
+          <div className="max-h-80 overflow-auto border border-stone-200 rounded">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-stone-100 text-stone-700 sticky top-0 font-bold uppercase tracking-wider text-[10px]">
+                <tr>
+                  <th className="py-2 px-3">{t('finQuarter')}</th>
+                  <th className="py-2 px-3">{t('finPhase')}</th>
+                  <th className="py-2 px-3">{t('principal')}</th>
+                  <th className="py-2 px-3">{t('interest')}</th>
+                  <th className="py-2 px-3">{t('finQuarterPayment')}</th>
+                  <th className="py-2 px-3">{t('balance')}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-200 text-stone-800">
+                {quarterlySchedule.map((q) => (
+                  <tr key={q.quarter} className={q.isMoratorium ? 'bg-[#F27D26]/5' : 'hover:bg-stone-50'}>
+                    <td className="py-2 px-3 font-bold text-stone-900">{q.quarter}</td>
+                    <td className="py-2 px-3">{t(q.isMoratorium ? 'finPhaseMoratorium' : 'finPhaseRepayment')}</td>
+                    <td className="py-2 px-3">{formatINR(q.principal)}</td>
+                    <td className="py-2 px-3">{formatINR(q.interest)}</td>
+                    <td className="py-2 px-3 font-bold text-stone-900">{formatINR(q.totalPayment)}</td>
+                    <td className="py-2 px-3">{formatINR(q.balance)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         {/* Toggle Detailed Monthly Sample */}
         <div className="mt-4 pt-3 border-t border-stone-200 flex items-center justify-between">
           <button
             onClick={() => setShowMonthlySchedule(!showMonthlySchedule)}
             className="text-xs font-bold text-[#2D5A27] hover:underline flex items-center gap-1 cursor-pointer"
           >
-            <span>{showMonthlySchedule ? 'Hide Monthly Breakdown' : 'View First 36 Months Detailed Breakdown'}</span>
+            <span>{t(showMonthlySchedule ? 'fHide' : 'fShow')}</span>
             {showMonthlySchedule ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
           <span className="text-[11px] text-stone-500 italic">
@@ -245,25 +319,25 @@ export const FinancialDashboard: React.FC<FinancialDashboardProps> = ({ financia
             <table className="w-full text-[11px] text-left">
               <thead className="bg-stone-100 text-stone-700 sticky top-0 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
-                  <th className="p-2">Month</th>
-                  <th className="p-2">Phase</th>
-                  <th className="p-2">Principal</th>
-                  <th className="p-2">Interest</th>
-                  <th className="p-2">Total EMI</th>
-                  <th className="p-2">Balance</th>
+                  <th className="p-2">{t('month')}</th>
+                  <th className="p-2">{t('finPhase')}</th>
+                  <th className="p-2">{t('principal')}</th>
+                  <th className="p-2">{t('interest')}</th>
+                  <th className="p-2">{t('finQuarterPayment')}</th>
+                  <th className="p-2">{t('balance')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100 text-stone-700">
                 {monthlySampleSchedule.map((m) => (
                   <tr key={m.month} className={m.isMoratorium ? 'bg-[#F27D26]/5' : 'hover:bg-stone-50'}>
-                    <td className="p-2 font-medium">Month {m.month}</td>
+                    <td className="p-2 font-medium">{m.month}</td>
                     <td className="p-2">
                       {m.isMoratorium ? (
                         <span className="text-[#F27D26] font-bold text-[10px] bg-[#F27D26]/10 px-1.5 py-0.5 rounded border border-[#F27D26]/20">
-                          Moratorium
+                          {t('finPhaseMoratorium')}
                         </span>
                       ) : (
-                        <span className="text-[#2D5A27] font-semibold text-[10px]">Repayment</span>
+                        <span className="text-[#2D5A27] font-semibold text-[10px]">{t('finPhaseRepayment')}</span>
                       )}
                     </td>
                     <td className="p-2">{formatINR(m.principal)}</td>

@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { MapPin, Briefcase, IndianRupee, Globe, Sparkles, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { UserInputFormState, Language, BusinessCategoryKey } from '../types';
-import { GUJARAT_DISTRICTS, getDistrictById, getTalukaById } from '../data/gujarat/districts';
+import { GUJARAT_DISTRICTS, getDistrictById, getTalukaById, placeName } from '../data/gujarat/districts';
 import { BUSINESS_CATEGORIES } from '../data/businesses/categories';
+import { BUSINESS_LOCAL_TEXT } from '../data/businesses/localText';
+import { localizeActivities } from '../data/gujarat/activityNames';
+import { TALUKA_CENSUS } from '../data/gujarat/census';
+import { FinancialService } from '../services/financialService';
 import { formatINR } from '../utils/formatters';
 import { getTranslation } from '../utils/translations';
 
@@ -21,7 +25,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
 }) => {
   const [districtId, setDistrictId] = useState<string>(initialValues?.district || 'anand');
   const [talukaId, setTalukaId] = useState<string>(initialValues?.taluka || 'anand');
-  const [villageName, setVillageName] = useState<string>(initialValues?.village || 'Mogri');
+  const [villageName, setVillageName] = useState<string>(initialValues?.village || 'Mogar');
   const [businessCategory, setBusinessCategory] = useState<BusinessCategoryKey>(
     (initialValues?.businessCategory as BusinessCategoryKey) || 'dairy'
   );
@@ -29,33 +33,39 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
   const [availableMarginCapital, setAvailableMarginCapital] = useState<number>(
     initialValues?.availableMarginCapital || 100000
   );
+  const [knownCompetitors, setKnownCompetitors] = useState<string>(
+    initialValues?.knownCompetitors?.toString() ?? ''
+  );
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(initialValues?.language || currentLanguage);
+
+  // Changing the site language also changes the report language
+  useEffect(() => setSelectedLanguage(currentLanguage), [currentLanguage]);
 
   // Selected district & taluka objects for cascading dropdowns
   const currentDistrictObj = getDistrictById(districtId) || GUJARAT_DISTRICTS[0];
   const availableTalukas = currentDistrictObj.talukas;
   const currentTalukaObj = getTalukaById(districtId, talukaId) || availableTalukas[0];
-  const availableVillages = currentTalukaObj.villages;
+  const availableVillages = TALUKA_CENSUS[currentTalukaObj.id].villages;
+  const censusVillage = availableVillages.find(
+    ([name]) => name.toLowerCase() === villageName.trim().toLowerCase()
+  );
 
   // Sync taluka when district changes
   const handleDistrictChange = (newDistrictId: string) => {
     setDistrictId(newDistrictId);
+    setKnownCompetitors('');
     const dist = getDistrictById(newDistrictId);
     if (dist && dist.talukas.length > 0) {
       setTalukaId(dist.talukas[0].id);
-      if (dist.talukas[0].villages.length > 0) {
-        setVillageName(dist.talukas[0].villages[0].name);
-      }
+      setVillageName('');
     }
   };
 
   // Sync village when taluka changes
   const handleTalukaChange = (newTalukaId: string) => {
     setTalukaId(newTalukaId);
-    const taluka = getTalukaById(districtId, newTalukaId);
-    if (taluka && taluka.villages.length > 0) {
-      setVillageName(taluka.villages[0].name);
-    }
+    setKnownCompetitors('');
+    setVillageName('');
   };
 
   const handlePresetCapital = (amount: number) => {
@@ -67,7 +77,8 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
     onSubmit({
       district: currentDistrictObj.name,
       taluka: currentTalukaObj.name,
-      village: villageName,
+      village: villageName.trim(),
+      knownCompetitors: knownCompetitors === '' ? undefined : Number(knownCompetitors),
       availableMarginCapital: Number(availableMarginCapital) || 100000,
       businessCategory,
       customCategoryName: businessCategory === 'other' ? customCategoryName : undefined,
@@ -76,9 +87,10 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
   };
 
   // Live preview calculations
-  const previewProjectCost = Math.round((Number(availableMarginCapital) || 100000) / 0.10);
-  const previewMaxLoan = Math.round(previewProjectCost * 0.90);
-  const previewScheme = previewProjectCost < 140000 ? 'Micro Finance Scheme (6.5%)' : 'Term Loan Scheme (8.0%)';
+  const previewPlan = FinancialService.calculateFinancialPlan(Number(availableMarginCapital) || 100000);
+  const previewProjectCost = previewPlan.feasibleProjectCost;
+  const previewMaxLoan = previewPlan.maximumLoan;
+  const previewScheme = `${getTranslation(currentLanguage, previewPlan.schemeCategory === 'Micro Finance Scheme' ? 'schemeMicro' : 'schemeTerm')} (${previewPlan.interestRatePercent}%)`;
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
@@ -88,7 +100,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-[#F27D26]/10 text-[#F27D26] border border-[#F27D26]/30 mb-2">
               <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
-              <span>Problem Statement P11 Intake Flow</span>
+              <span>{getTranslation(currentLanguage, 'inTag')}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
               {getTranslation(currentLanguage, 'formTitle')}
@@ -121,7 +133,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 {getTranslation(currentLanguage, 'secALabel')}
               </h3>
               <p className="text-xs text-stone-500">
-                Select your rural or semi-urban administrative cluster in Gujarat
+                {getTranslation(currentLanguage, 'inA')}
               </p>
             </div>
           </div>
@@ -140,7 +152,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 >
                   {GUJARAT_DISTRICTS.map((d) => (
                     <option key={d.id} value={d.id}>
-                      {d.name} ({d.zone})
+                      {placeName(d, currentLanguage)}
                     </option>
                   ))}
                 </select>
@@ -159,7 +171,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
               >
                 {availableTalukas.map((t) => (
                   <option key={t.id} value={t.id}>
-                    {t.name}
+                    {placeName(t, currentLanguage)}
                   </option>
                 ))}
               </select>
@@ -170,32 +182,43 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
               <label className="block text-xs font-bold text-stone-700 mb-1.5">
                 {getTranslation(currentLanguage, 'villageLabel')} <span className="text-red-500">*</span>
               </label>
-              <select
+              <input
+                type="text"
+                list="village-list"
+                required
+                maxLength={80}
                 value={villageName}
-                onChange={(e) => setVillageName(e.target.value)}
-                className="w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
-              >
-                {availableVillages.map((v) => (
-                  <option key={v.id} value={v.name}>
-                    {v.name} (~{v.populationEstimate} pop)
-                  </option>
+                onChange={(e) => {
+                  e.target.setCustomValidity('');
+                  setVillageName(e.target.value);
+                }}
+                onInvalid={(e) => {
+                  e.currentTarget.setCustomValidity(getTranslation(currentLanguage, 'inVillage'));
+                  // Keep the empty box clear of the fixed header
+                  e.currentTarget.scrollIntoView({ block: 'center' });
+                }}
+                placeholder={getTranslation(currentLanguage, 'inVillage')}
+                className="scroll-mt-48 w-full bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27] font-medium"
+              />
+              <datalist id="village-list">
+                {availableVillages.map(([name], index) => (
+                  <option key={index} value={name} />
                 ))}
-              </select>
+              </datalist>
+              {villageName.trim() && (
+                <p className="mt-1 text-[11px] text-stone-500">
+                  {censusVillage
+                    ? getTranslation(currentLanguage, 'inPop').replace('{n}', censusVillage[1].toLocaleString('en-IN'))
+                    : getTranslation(currentLanguage, 'inNoPop')}
+                </p>
+              )}
             </div>
           </div>
 
           {/* Micro Location Info Pill */}
           <div className="mt-4 p-3 bg-[#FAF9F6] rounded border border-stone-200 text-xs text-stone-600 flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>
-              <strong>Primary Produce:</strong> {currentDistrictObj.marketCharacteristics.majorProduce.join(', ')}
-            </span>
-            <span>•</span>
-            <span>
-              <strong>Agro Type:</strong> {currentDistrictObj.marketCharacteristics.agroType}
-            </span>
-            <span>•</span>
-            <span>
-              <strong>Connectivity:</strong> {currentTalukaObj.villages[0]?.roadConnectivity || 'Paved Access'}
+              <strong>{getTranslation(currentLanguage, 'inProduce')}:</strong> {localizeActivities(currentDistrictObj.marketCharacteristics.majorProduce, currentLanguage).join(', ')}
             </span>
           </div>
         </div>
@@ -211,7 +234,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 {getTranslation(currentLanguage, 'secBLabel')}
               </h3>
               <p className="text-xs text-stone-500">
-                Choose the primary micro-enterprise activity you intend to establish
+                {getTranslation(currentLanguage, 'inB')}
               </p>
             </div>
           </div>
@@ -223,7 +246,11 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 <button
                   key={cat.key}
                   type="button"
-                  onClick={() => setBusinessCategory(cat.key)}
+                  onClick={() => {
+                    if (cat.key === businessCategory) return;
+                    setBusinessCategory(cat.key);
+                    setKnownCompetitors(''); // the count was for the other business
+                  }}
                   className={`text-left p-3.5 rounded border transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-[#2D5A27]/5 border-[#2D5A27] ring-1 ring-[#2D5A27]'
@@ -231,11 +258,11 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-bold text-xs text-stone-900">{cat.label}</span>
+                    <span className="font-bold text-xs text-stone-900">{BUSINESS_LOCAL_TEXT[cat.key].name[currentLanguage]}</span>
                     {isSelected && <CheckCircle2 className="w-4 h-4 text-[#2D5A27]" />}
                   </div>
                   <p className="text-[11px] text-stone-500 line-clamp-2 leading-relaxed">
-                    {cat.description}
+                    {BUSINESS_LOCAL_TEXT[cat.key].desc[currentLanguage]}
                   </p>
                 </button>
               );
@@ -246,18 +273,37 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
           {businessCategory === 'other' && (
             <div className="mt-4">
               <label className="block text-xs font-bold text-stone-700 mb-1.5">
-                Specify Custom Enterprise Name / Description
+                {getTranslation(currentLanguage, 'inCustom')}
               </label>
               <input
                 type="text"
                 required
                 value={customCategoryName}
                 onChange={(e) => setCustomCategoryName(e.target.value)}
-                placeholder="e.g. Vermicompost Fertilizer Unit, Solar Pump Maintenance Shop"
+                placeholder={getTranslation(currentLanguage, 'inCustomEx')}
+                maxLength={80}
                 className="w-full bg-stone-50 border border-stone-300 rounded px-4 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
               />
             </div>
           )}
+
+          {/* Optional competitor count, used for the competition level */}
+          <div className="mt-5">
+            <label htmlFor="known-competitors" className="block text-xs font-bold text-stone-700 mb-1.5">
+              {getTranslation(currentLanguage, 'inComp')}
+            </label>
+            <input
+              id="known-competitors"
+              type="number"
+              min="0"
+              max="1000"
+              step="1"
+              value={knownCompetitors}
+              onChange={(e) => setKnownCompetitors(e.target.value)}
+              className="w-32 bg-stone-50 border border-stone-300 rounded px-3.5 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2D5A27]"
+            />
+            <p className="mt-1 text-[11px] text-stone-500">{getTranslation(currentLanguage, 'inCompHelp')}</p>
+          </div>
         </div>
 
         {/* SECTION C: AVAILABLE MARGIN CAPITAL */}
@@ -290,7 +336,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                   type="number"
                   min="5000"
                   max="5000000"
-                  step="5000"
+                  step="1"
                   required
                   value={availableMarginCapital}
                   onChange={(e) => setAvailableMarginCapital(Number(e.target.value))}
@@ -301,7 +347,7 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
 
             {/* Quick Presets */}
             <div className="flex flex-wrap gap-2">
-              <span className="text-xs text-stone-500 self-center mr-1">Quick Select:</span>
+              <span className="text-xs text-stone-500 self-center mr-1">{getTranslation(currentLanguage, 'inQuick')}</span>
               {[5000, 10000, 15000, 30000, 50000, 100000, 200000, 500000].map((amt) => (
                 <button
                   key={amt}
@@ -322,21 +368,19 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
             <div className="bg-[#FAF9F6] border border-[#2D5A27]/20 rounded-xl p-4 text-xs">
               <div className="text-[#2D5A27] font-bold mb-2 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
                 <ShieldCheck className="w-4 h-4 text-[#2D5A27]" />
-                <span>Deterministic P11 Formula Preview</span>
+                <span>{getTranslation(currentLanguage, 'inPreview')}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <span className="text-stone-500 block">Feasible Project Cost:</span>
+                  <span className="text-stone-500 block">{getTranslation(currentLanguage, 'finProjectCost')}</span>
                   <span className="text-sm font-extrabold text-stone-900">{formatINR(previewProjectCost)}</span>
-                  <span className="text-[10px] text-stone-400 block">(Capital ÷ 0.10)</span>
                 </div>
                 <div>
-                  <span className="text-stone-500 block">Max 90% Loan Eligibility:</span>
+                  <span className="text-stone-500 block">{getTranslation(currentLanguage, 'loanWord')}</span>
                   <span className="text-sm font-extrabold text-[#2D5A27]">{formatINR(previewMaxLoan)}</span>
-                  <span className="text-[10px] text-[#2D5A27] block">(90% Institutional Credit)</span>
                 </div>
                 <div>
-                  <span className="text-stone-500 block">Scheme Routing:</span>
+                  <span className="text-stone-500 block">{getTranslation(currentLanguage, 'finScheme')}</span>
                   <span className="text-xs font-bold text-stone-800 block mt-0.5">{previewScheme}</span>
                 </div>
               </div>
@@ -355,14 +399,14 @@ export const InputFormView: React.FC<InputFormViewProps> = ({
                 {getTranslation(currentLanguage, 'secDLabel')}
               </h3>
               <p className="text-xs text-stone-500">
-                Choose the language for the AI-generated feasibility report
+                {getTranslation(currentLanguage, 'inD')}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             {[
-              { code: 'en', label: 'English', sub: 'Standard Business Report' },
+              { code: 'en', label: 'English', sub: 'Full report in English' },
               { code: 'gu', label: 'ગુજરાતી', sub: 'સંપૂર્ણ ગુજરાતી અહેવાલ' },
               { code: 'hi', label: 'हिन्दी', sub: 'सम्पूर्ण हिन्दी रिपोर्ट' },
             ].map((lang) => {

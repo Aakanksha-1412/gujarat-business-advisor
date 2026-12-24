@@ -1,5 +1,5 @@
-import { FinancialPlan } from '../types';
-import { OFFICIAL_SCHEMES } from '../data/schemes/schemes';
+import { FinancialPlan } from '../types/index.js';
+import { OFFICIAL_SCHEMES } from '../data/schemes/schemes.js';
 
 /**
  * Deterministic Financial Rules Engine for P11 Hackathon Statement.
@@ -9,44 +9,35 @@ export class FinancialService {
   /**
    * Calculates the complete financial structure and repayment plan based on Margin Capital.
    * @param marginCapital Available equity margin in INR entered by the entrepreneur.
+   * @param capexRatio Share of project cost spent on equipment; the rest is working capital.
    */
-  public static calculateFinancialPlan(marginCapital: number): FinancialPlan {
+  public static calculateFinancialPlan(marginCapital: number, capexRatio = 0.7): FinancialPlan {
     // Sanitization & bounds check (minimum 5,000 INR)
     const validMargin = Math.max(5000, marginCapital);
 
-    // Rule 1: Project Cost = Available Margin Capital / 0.10 (Margin is approx 10%)
-    const feasibleProjectCost = Math.round(validMargin / 0.10);
+    const micro = OFFICIAL_SCHEMES.find((s) => s.schemeCategory === 'Micro Finance Scheme')!;
+    const term = OFFICIAL_SCHEMES.find((s) => s.schemeCategory === 'Term Loan Scheme')!;
 
-    // Rule 2: Maximum Loan = 90% of Project Cost
-    let maximumLoan = Math.round(feasibleProjectCost * 0.90);
-    const ownContribution = validMargin;
+    // Rule 1: Project Cost = Available Margin Capital / 0.10, up to the largest scheme's ceiling
+    const feasibleProjectCost = Math.min(term.maxProjectCost, Math.round(validMargin / 0.10));
 
-    // Upper limit safeguard (e.g. ₹50,00,000 max scheme eligibility)
-    const cappedProjectCost = Math.min(5000000, feasibleProjectCost);
-    if (feasibleProjectCost > 5000000) {
-      maximumLoan = Math.round(cappedProjectCost * 0.90);
-    }
+    // Rule 2: Scheme routing. P11 Logic A: below ₹1.40 lakh -> Micro Finance.
+    // Logic B: ₹1.40 lakh to ₹50 lakh -> Term Loan.
+    const scheme = feasibleProjectCost < term.minProjectCost ? micro : term;
+    const schemeCategory = scheme.schemeCategory;
+    const schemeName =
+      scheme === micro ? 'Micro Finance Scheme (Tier-I Rural)' : 'Term Loan Scheme (Tier-II Rural & MSME)';
+    const interestRatePercent = scheme.standardInterestRate;
+    const tenureYears = scheme.standardTenureYears;
+    const moratoriumMonths = scheme.standardMoratoriumMonths;
 
-    // Scheme Routing based on Project Cost
-    let schemeCategory: 'Micro Finance Scheme' | 'Term Loan Scheme' = 'Micro Finance Scheme';
-    let schemeName = 'Micro Finance Scheme';
-    let interestRatePercent = 6.5;
-    let tenureYears = 3;
-    let moratoriumMonths = 3;
+    // Rule 3: Loan = 90% of Project Cost, never above the scheme's own loan ceiling
+    const maximumLoan = Math.min(scheme.maxLoanAmount, Math.round(feasibleProjectCost * scheme.maxLoanRatio));
 
-    if (cappedProjectCost < 140000) {
-      schemeCategory = 'Micro Finance Scheme';
-      schemeName = 'Micro Finance Scheme (Tier-I Rural)';
-      interestRatePercent = 6.5;
-      tenureYears = 3;
-      moratoriumMonths = 3;
-    } else {
-      schemeCategory = 'Term Loan Scheme';
-      schemeName = 'Term Loan Scheme (Tier-II Rural & MSME)';
-      interestRatePercent = 8.0;
-      tenureYears = 7;
-      moratoriumMonths = 6;
-    }
+    // Own money actually used, plus what is left over or still missing
+    const ownContribution = Math.min(validMargin, feasibleProjectCost - maximumLoan);
+    const surplusMargin = validMargin - ownContribution;
+    const fundingShortfall = feasibleProjectCost - maximumLoan - ownContribution;
 
     const totalTenureMonths = tenureYears * 12;
     const repaymentMonths = Math.max(1, totalTenureMonths - moratoriumMonths);
@@ -130,13 +121,47 @@ export class FinancialService {
       });
     }
 
+    // Quarterly view: the same instalments grouped in threes.
+    // Both moratoriums (3 and 6 months) end exactly on a quarter boundary.
+    const quarterlySchedule: FinancialPlan['quarterlySchedule'] = [];
+    for (let i = 0; i < monthlySampleSchedule.length; i += 3) {
+      const months = monthlySampleSchedule.slice(i, i + 3);
+      const principal = months.reduce((sum, item) => sum + item.principal, 0);
+      const interest = months.reduce((sum, item) => sum + item.interest, 0);
+      quarterlySchedule.push({
+        quarter: i / 3 + 1,
+        isMoratorium: months[0].isMoratorium,
+        principal,
+        interest,
+        totalPayment: principal + interest,
+        balance: months[months.length - 1].balance,
+      });
+    }
+
+    // Working capital must carry the business until EMIs begin, including moratorium interest.
+    // What remains, spread over those months, is the running-cost budget.
+    const equipmentCost = Math.round(feasibleProjectCost * capexRatio);
+    const workingCapital = feasibleProjectCost - equipmentCost;
+    const moratoriumInterest = monthlyInterestDuringMoratorium * moratoriumMonths;
+    const monthlyOperatingBudget = Math.max(
+      0,
+      Math.floor((workingCapital - moratoriumInterest) / moratoriumMonths)
+    );
+    const monthlyCashNeedAfterMoratorium = monthlyOperatingBudget + monthlyEmiPostMoratorium;
+
     const totalPayment = maximumLoan + totalInterestPayable;
 
     return {
-      availableMarginCapital: ownContribution,
-      feasibleProjectCost: cappedProjectCost,
+      availableMarginCapital: validMargin,
+      feasibleProjectCost,
       maximumLoan,
       ownContribution,
+      fundingShortfall,
+      surplusMargin,
+      equipmentCost,
+      workingCapital,
+      monthlyOperatingBudget,
+      monthlyCashNeedAfterMoratorium,
       marginPercent: 10,
       loanPercent: 90,
       schemeName,
@@ -150,6 +175,7 @@ export class FinancialService {
       totalInterestPayable: Math.round(totalInterestPayable),
       totalPayment: Math.round(totalPayment),
       amortizationSchedule,
+      quarterlySchedule,
       monthlySampleSchedule: monthlySampleSchedule.slice(0, 36), // display first 36 months for rich table
     };
   }

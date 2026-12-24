@@ -10,6 +10,9 @@ interface CompetitorMappingCardProps {
 
 export const CompetitorMappingCard: React.FC<CompetitorMappingCardProps> = ({ competitor, currentLanguage }) => {
   let badgeColor = 'bg-[#2D5A27]/10 text-[#2D5A27] border-[#2D5A27]/20';
+  if (competitor.competitionLevel === 'Unknown') {
+    badgeColor = 'bg-stone-100 text-stone-600 border-stone-300';
+  }
   if (competitor.competitionLevel === 'High' || competitor.competitionLevel === 'Very High') {
     badgeColor = 'bg-[#F27D26]/10 text-[#F27D26] border-[#F27D26]/30';
   }
@@ -26,7 +29,7 @@ export const CompetitorMappingCard: React.FC<CompetitorMappingCardProps> = ({ co
               {getTranslation(currentLanguage, 'comp5Title')}
             </h3>
             <p className="text-xs text-stone-600">
-              Incumbent density, service gaps, and competitive positioning
+              {getTranslation(currentLanguage, 'c5Sub')}
             </p>
           </div>
         </div>
@@ -36,7 +39,7 @@ export const CompetitorMappingCard: React.FC<CompetitorMappingCardProps> = ({ co
             {getTranslation(currentLanguage, 'compLevel')}
           </span>
           <span className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider border mt-0.5 ${badgeColor}`}>
-            {competitor.competitionLevel}
+            {getTranslation(currentLanguage, `level${competitor.competitionLevel.replace(' ', '')}`)}
           </span>
         </div>
       </div>
@@ -50,6 +53,14 @@ export const CompetitorMappingCard: React.FC<CompetitorMappingCardProps> = ({ co
           <p className="text-stone-700 leading-relaxed">
             {competitor.estimatedDensityNote}
           </p>
+          <a
+            href={competitor.searchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-2 font-bold text-[#2D5A27] underline"
+          >
+            {getTranslation(currentLanguage, 'c5Search')}
+          </a>
         </div>
 
         {/* Competitor Profile */}

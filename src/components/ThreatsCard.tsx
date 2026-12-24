@@ -20,7 +20,7 @@ export const ThreatsCard: React.FC<ThreatsCardProps> = ({ threats, currentLangua
             {getTranslation(currentLanguage, 'comp4Title')}
           </h3>
           <p className="text-xs text-stone-600">
-            Proactive mitigation checklist for supply chain, seasonal cycles, and market dynamics
+            {getTranslation(currentLanguage, 'c4Sub')}
           </p>
         </div>
       </div>

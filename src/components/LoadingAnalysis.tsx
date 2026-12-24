@@ -78,7 +78,7 @@ export const LoadingAnalysis: React.FC<LoadingAnalysisProps> = ({ currentLanguag
 
               {isDone && (
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A27] bg-[#2D5A27]/10 px-1.5 py-0.5 rounded border border-[#2D5A27]/20">
-                  Ready
+                  {getTranslation(currentLanguage, 'loadDone')}
                 </span>
               )}
             </div>

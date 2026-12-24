@@ -20,7 +20,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({ pricing, currentLangua
             {getTranslation(currentLanguage, 'comp6Title')}
           </h3>
           <p className="text-xs text-stone-600">
-            Suggested benchmark pricing, metric unit, and rural willingness-to-pay
+            {getTranslation(currentLanguage, 'c6Sub')}
           </p>
         </div>
       </div>

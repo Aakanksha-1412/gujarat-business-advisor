@@ -8,6 +8,7 @@ export interface SchemeDefinition {
   maxProjectCost: number;
   marginContributionRatio: number; // 0.10 (10%)
   maxLoanRatio: number; // 0.90 (90%)
+  maxLoanAmount: number; // absolute loan ceiling in INR
   standardInterestRate: number; // e.g. 6.5% or 8%
   standardTenureYears: number; // e.g. 3 or 7
   standardMoratoriumMonths: number; // e.g. 3 or 6
@@ -29,6 +30,7 @@ export const OFFICIAL_SCHEMES: SchemeDefinition[] = [
     maxProjectCost: 139999, // < 1,40,000
     marginContributionRatio: 0.10, // 10%
     maxLoanRatio: 0.90, // 90%
+    maxLoanAmount: 125000, // ₹1.25 lakh ceiling
     standardInterestRate: 6.5,
     standardTenureYears: 3,
     standardMoratoriumMonths: 3,
@@ -63,6 +65,7 @@ export const OFFICIAL_SCHEMES: SchemeDefinition[] = [
     maxProjectCost: 5000000, // ₹1.40L to ₹50L
     marginContributionRatio: 0.10,
     maxLoanRatio: 0.90,
+    maxLoanAmount: 4500000, // ₹45 lakh ceiling
     standardInterestRate: 8.0,
     standardTenureYears: 7,
     standardMoratoriumMonths: 6,

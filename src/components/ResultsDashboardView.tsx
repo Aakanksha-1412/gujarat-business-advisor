@@ -1,6 +1,6 @@
 import React from 'react';
 import { Printer, Scale, Edit3, ArrowLeft, Download, CheckCircle, MapPin, Building, IndianRupee, Sparkles } from 'lucide-react';
-import { FeasibilityReport, Language } from '../types';
+import { FeasibilityReport, Language, UserInputFormState } from '../types';
 import { formatINR } from '../utils/formatters';
 import { getTranslation } from '../utils/translations';
 import { ScoreIndicator } from './ScoreIndicator';
@@ -13,9 +13,12 @@ import { CompetitorMappingCard } from './CompetitorMappingCard';
 import { PricingCard } from './PricingCard';
 import { NextStepsCard } from './NextStepsCard';
 import { PrintableReport } from './PrintableReport';
+import { formatLocation } from '../data/gujarat/districts';
+import { AskAdvisorCard } from './AskAdvisorCard';
 
 interface ResultsDashboardViewProps {
   report: FeasibilityReport;
+  input: UserInputFormState;
   currentLanguage: Language;
   onEditInputs: () => void;
   onOpenCompare: () => void;
@@ -23,6 +26,7 @@ interface ResultsDashboardViewProps {
 
 export const ResultsDashboardView: React.FC<ResultsDashboardViewProps> = ({
   report,
+  input,
   currentLanguage,
   onEditInputs,
   onOpenCompare,
@@ -45,10 +49,10 @@ export const ResultsDashboardView: React.FC<ResultsDashboardViewProps> = ({
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-[#2D5A27]/10 text-[#2D5A27] border border-[#2D5A27]/20">
-                P11 ADVISORY DOSSIER
+                {getTranslation(currentLanguage, 'resTag')}
               </span>
               <span className="text-xs text-stone-500">
-                Generated: {new Date(report.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                {getTranslation(currentLanguage, report.isAiGenerated ? 'resAi' : 'resRules')} • {new Date(report.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
@@ -88,42 +92,39 @@ export const ResultsDashboardView: React.FC<ResultsDashboardViewProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
             <div>
               <span className="text-emerald-200/80 font-bold block text-[10px] uppercase tracking-widest mb-0.5">
-                Target Location
+                {getTranslation(currentLanguage, 'resLoc')}
               </span>
               <div className="font-bold text-sm sm:text-base text-white">
-                {location.village}, {location.taluka}
+                {formatLocation(location, currentLanguage)}
               </div>
-              <span className="text-[11px] text-emerald-100">{location.district} ({location.zone || 'Gujarat'})</span>
             </div>
 
             <div>
               <span className="text-emerald-200/80 font-bold block text-[10px] uppercase tracking-widest mb-0.5">
-                Business Category
+                {getTranslation(currentLanguage, 'resBiz')}
               </span>
               <div className="font-bold text-sm sm:text-base text-white">
                 {businessCategoryLabel}
               </div>
-              <span className="text-[11px] text-emerald-100">Rural Micro-Enterprise</span>
             </div>
 
             <div>
               <span className="text-emerald-200/80 font-bold block text-[10px] uppercase tracking-widest mb-0.5">
-                Your Margin Capital
+                {getTranslation(currentLanguage, 'resOwn')}
               </span>
               <div className="font-extrabold text-sm sm:text-base text-[#F27D26]">
                 {formatINR(availableMarginCapital)}
               </div>
-              <span className="text-[11px] text-emerald-100">10% Promoter Equity</span>
             </div>
 
             <div>
               <span className="text-emerald-200/80 font-bold block text-[10px] uppercase tracking-widest mb-0.5">
-                Feasible Project Cost
+                {getTranslation(currentLanguage, 'finProjectCost')}
               </span>
               <div className="font-extrabold text-sm sm:text-base text-white">
                 {formatINR(financialPlan.feasibleProjectCost)}
               </div>
-              <span className="text-[11px] text-emerald-200">Max Loan: {formatINR(financialPlan.maximumLoan)} (90%)</span>
+              <span className="text-[11px] text-emerald-200">{getTranslation(currentLanguage, 'loanWord')}: {formatINR(financialPlan.maximumLoan)}</span>
             </div>
           </div>
         </div>
@@ -139,7 +140,7 @@ export const ResultsDashboardView: React.FC<ResultsDashboardViewProps> = ({
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-5 bg-[#2D5A27] rounded-sm"></span>
             <h2 className="text-xs font-bold uppercase tracking-wider text-stone-900">
-              Hyper-Local Feasibility Dimensions (6 Core Deliverables)
+              {getTranslation(currentLanguage, 'resSix')}
             </h2>
           </div>
 
@@ -166,16 +167,19 @@ export const ResultsDashboardView: React.FC<ResultsDashboardViewProps> = ({
           </div>
         </div>
 
+        {/* Free-text questions */}
+        <AskAdvisorCard input={input} currentLanguage={currentLanguage} />
+
         {/* 4. RECOMMENDED NEXT STEPS */}
         <NextStepsCard steps={report.recommendedNextSteps} currentLanguage={currentLanguage} />
 
         {/* Bottom CTA & DIC Notice */}
         <div className="bg-white border border-stone-200 border-t-2 border-t-[#2D5A27] rounded-xl p-6 text-center space-y-4 shadow-xs">
           <h3 className="text-base font-bold text-stone-900">
-            Ready to Take Your Application Forward?
+            {getTranslation(currentLanguage, 'resReady')}
           </h3>
           <p className="text-xs text-stone-600 max-w-xl mx-auto">
-            Take this generated report and your KYC documents (Aadhaar, PAN, Bank Passbook, 7/12 Land Record) to your nearest Lead Bank or District Industries Centre (DIC) in {location.district}.
+            {getTranslation(currentLanguage, 'resReadyDesc')}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <button

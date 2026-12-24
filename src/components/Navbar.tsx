@@ -28,19 +28,19 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="bg-[#1F401B] text-emerald-100 text-xs px-4 py-1.5 flex items-center justify-between border-b border-[#2D5A27]/60 font-medium">
         <div className="flex items-center gap-2 max-w-7xl mx-auto w-full">
           <span className="inline-flex items-center gap-1.5 bg-[#F27D26]/20 text-[#F27D26] px-2 py-0.5 rounded text-[11px] font-bold border border-[#F27D26]/30">
-            GUJARAT RURAL INITIATIVE
+            {getTranslation(currentLanguage, 'navTag')}
           </span>
           <span className="hidden sm:inline text-stone-200 text-xs">
-            Problem Statement P11 • AI-Driven Hyper-Local Business Advisory & Financial Structuring
+            {getTranslation(currentLanguage, 'navBanner')}
           </span>
           <div className="ml-auto flex items-center gap-3">
             <button
               onClick={onTriggerDemo}
               className="text-[#F27D26] hover:text-amber-300 underline text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
-              title="Instantly fills Demo: Anand / Dairy / ₹1 Lakh"
+              title={getTranslation(currentLanguage, 'homeDemoTitle')}
             >
               <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
-              <span>Demo Mode: <strong className="underline">Anand, Dairy</strong></span>
+              <span>{getTranslation(currentLanguage, 'homeDemoBtn')}</span>
             </button>
           </div>
         </div>
@@ -57,14 +57,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>G</span>
           </div>
           <div>
-            <div className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
-              <span>GUJARAT BUSINESS ADVISOR</span>
+            <div className="text-xs sm:text-lg font-bold tracking-tight text-white flex items-center gap-2 leading-tight">
+              <span>{getTranslation(currentLanguage, 'appTitle')}</span>
               <span className="hidden md:inline-block text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#1F401B] text-emerald-300 rounded border border-[#2D5A27]">
                 P11 Advisory
               </span>
             </div>
             <p className="text-[11px] text-emerald-200/80 hidden sm:block">
-              Hyper-Local Feasibility & 90% Loan Financial Structuring
+              {getTranslation(currentLanguage, 'navSub')}
             </p>
           </div>
         </button>

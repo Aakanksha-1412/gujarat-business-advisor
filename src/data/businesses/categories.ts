@@ -1,4 +1,4 @@
-import { BusinessCategoryKey, BusinessProfile } from '../../types';
+import { BusinessCategoryKey, BusinessProfile } from '../../types/index.js';
 
 export const BUSINESS_PROFILES: Record<BusinessCategoryKey, BusinessProfile> = {
   dairy: {

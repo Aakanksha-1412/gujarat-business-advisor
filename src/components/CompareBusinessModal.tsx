@@ -1,17 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { X, Scale, Sparkles, CheckCircle2, TrendingUp, ShieldAlert, ArrowRight, Loader2 } from 'lucide-react';
-import { BusinessComparisonItem, Language } from '../types';
-import { AiService } from '../services/aiService';
+import React, { useMemo } from 'react';
+import { X, Scale, Sparkles, CheckCircle2, TrendingUp, ShieldAlert, ArrowRight } from 'lucide-react';
+import { Language, UserInputFormState } from '../types';
+import { formatLocation } from '../data/gujarat/districts';
+import { compareBusinesses } from '../services/reportBuilder';
 import { formatINR } from '../utils/formatters';
 import { getTranslation } from '../utils/translations';
 
 interface CompareBusinessModalProps {
   isOpen: boolean;
   onClose: () => void;
-  district: string;
-  taluka: string;
-  village: string;
-  capital: number;
+  input: UserInputFormState;
   currentLanguage: Language;
   onSelectCategory: (category: string) => void;
 }
@@ -19,27 +17,14 @@ interface CompareBusinessModalProps {
 export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
   isOpen,
   onClose,
-  district,
-  taluka,
-  village,
-  capital,
+  input,
   currentLanguage,
   onSelectCategory,
 }) => {
-  const [loading, setLoading] = useState(false);
-  const [comparisons, setComparisons] = useState<BusinessComparisonItem[]>([]);
-
-  useEffect(() => {
-    if (isOpen) {
-      setLoading(true);
-      AiService.compareBusinesses(district, taluka, village, capital, currentLanguage)
-        .then((items) => {
-          setComparisons(items);
-          setLoading(false);
-        })
-        .catch(() => setLoading(false));
-    }
-  }, [isOpen, district, taluka, village, capital, currentLanguage]);
+  const comparisons = useMemo(
+    () => (isOpen ? compareBusinesses({ ...input, language: currentLanguage }) : []),
+    [isOpen, input, currentLanguage]
+  );
 
   if (!isOpen) return null;
 
@@ -57,7 +42,7 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
                 {getTranslation(currentLanguage, 'btnCompareBusinesses')}
               </h3>
               <p className="text-xs text-stone-600">
-                Multi-category viability matrix for {village}, {district} with {formatINR(capital)} Margin Capital
+                {formatLocation(input, currentLanguage)} • {formatINR(input.availableMarginCapital)}
               </p>
             </div>
           </div>
@@ -75,21 +60,10 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
           <div className="bg-white border border-[#2D5A27]/20 border-l-4 border-l-[#2D5A27] rounded-lg p-3.5 text-xs text-stone-800 flex items-start gap-2.5 shadow-xs">
             <Sparkles className="w-4 h-4 text-[#F27D26] shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold block text-stone-900 uppercase tracking-wider text-[10px] mb-0.5">
-                Comparative Decision Support
-              </span>
-              Calculated dynamically using Gujarat district economic clusters and the P11 deterministic 90% loan structuring engine.
+              {getTranslation(currentLanguage, 'cmpNote')}
             </div>
           </div>
 
-          {loading ? (
-            <div className="py-16 text-center space-y-3">
-              <Loader2 className="w-8 h-8 animate-spin text-[#2D5A27] mx-auto" />
-              <p className="text-xs text-stone-600 font-medium">
-                Evaluating 5 rural business sectors across {district}...
-              </p>
-            </div>
-          ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {comparisons.map((item, idx) => (
                 <div
@@ -106,7 +80,7 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
                         <span className="font-bold text-sm text-stone-900">{item.label}</span>
                         {idx === 0 && (
                           <span className="text-[9px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 bg-[#2D5A27] text-white rounded">
-                            Top Match
+                            {getTranslation(currentLanguage, 'cmpTop')}
                           </span>
                         )}
                       </div>
@@ -121,20 +95,20 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
 
                     <div className="grid grid-cols-2 gap-2 text-[11px] bg-[#FAF9F6] p-2.5 rounded border border-stone-200 mb-3">
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">Project Cost:</span>
+                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'finProjectCost')}</span>
                         <span className="font-bold text-stone-900">{formatINR(item.projectCost)}</span>
                       </div>
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">Max 90% Loan:</span>
-                        <span className="font-bold text-[#2D5A27]">{formatINR(item.projectCost * 0.9)}</span>
+                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'loanWord')}</span>
+                        <span className="font-bold text-[#2D5A27]">{formatINR(item.maximumLoan)}</span>
                       </div>
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">Local Demand:</span>
-                        <span className="font-semibold text-stone-800">{item.demandLevel}</span>
+                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'cmpFit')}</span>
+                        <span className="font-semibold text-stone-800">{getTranslation(currentLanguage, `level${item.demandLevel}`)}</span>
                       </div>
                       <div>
-                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">Risk Level:</span>
-                        <span className="font-semibold text-stone-800">{item.riskLevel}</span>
+                        <span className="text-stone-500 block text-[10px] uppercase font-bold tracking-wider">{getTranslation(currentLanguage, 'cmpRisk')}</span>
+                        <span className="font-semibold text-stone-800">{getTranslation(currentLanguage, `level${item.riskLevel}`)}</span>
                       </div>
                     </div>
                   </div>
@@ -146,13 +120,12 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
                     }}
                     className="w-full py-2 text-xs font-bold uppercase tracking-wider rounded bg-[#2D5A27] hover:brightness-110 text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
-                    <span>Analyze {item.label}</span>
+                    <span>{getTranslation(currentLanguage, 'cmpOpen')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))}
             </div>
-          )}
         </div>
 
         {/* Footer */}
@@ -161,7 +134,7 @@ export const CompareBusinessModal: React.FC<CompareBusinessModalProps> = ({
             onClick={onClose}
             className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-stone-700 hover:bg-stone-200 rounded border border-stone-300 transition-colors cursor-pointer"
           >
-            Close
+            {getTranslation(currentLanguage, 'closeWord')}
           </button>
         </div>
       </div>

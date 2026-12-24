@@ -10,20 +10,22 @@ export type BusinessCategoryKey =
   | 'handicraft'
   | 'other';
 
-export interface VillageData {
-  id: string;
-  name: string;
-  nameGu?: string;
-  nameHi?: string;
-  populationEstimate: number;
-  householdEstimate: number;
-  electricityReliability: 'High' | 'Medium' | 'Low';
-  roadConnectivity: 'Paved / Highway Access' | 'Semi-Paved' | 'Rural Link';
-  primaryOccupation: string;
-  nearestMandiOrTownKm: number;
-  bankingPresence: 'Branch in village' | 'CSP / Bank Mitra' | 'Nearby Taluka Headquarter';
-  cooperativePresence: string[];
-  isPrototypeSample?: boolean;
+/** [village name, Census 2011 population] */
+export type CensusVillage = [name: string, population: number];
+
+export interface TalukaCensus {
+  ruralPopulation: number;
+  ruralHouseholds: number;
+  ruralAreaKm2: number;
+  villages: CensusVillage[];
+}
+
+export type CompetitionLevel = 'Low' | 'Moderate' | 'High' | 'Very High' | 'Unknown';
+
+export interface MappedCompetitors {
+  count: number;
+  /** Place the 10 km search was centred on. */
+  around: string;
 }
 
 export interface TalukaData {
@@ -31,7 +33,6 @@ export interface TalukaData {
   name: string;
   nameGu?: string;
   nameHi?: string;
-  villages: VillageData[];
   prominentClusters: string[];
   majorEconomicActivities: string[];
 }
@@ -52,7 +53,6 @@ export interface DistrictData {
     textileEcosystem: boolean;
     averagePurchasingPower: 'High' | 'Moderate' | 'Developing';
   };
-  sampleIndicatorNote?: string;
 }
 
 export interface BusinessProfile {
@@ -82,6 +82,16 @@ export interface FinancialPlan {
   feasibleProjectCost: number;
   maximumLoan: number;
   ownContribution: number;
+  /** Project cost not covered by the capped loan + own money (loan ceiling reached). */
+  fundingShortfall: number;
+  /** Own money left over because the project cost hit the scheme ceiling. */
+  surplusMargin: number;
+  equipmentCost: number;
+  workingCapital: number;
+  /** Monthly running-cost budget the working capital can fund until EMIs begin. */
+  monthlyOperatingBudget: number;
+  /** Running costs + EMI: what the business must bring in each month after the moratorium. */
+  monthlyCashNeedAfterMoratorium: number;
   marginPercent: number;
   loanPercent: number;
   schemeName: string;
@@ -100,6 +110,14 @@ export interface FinancialPlan {
     interestPaid: number;
     remainingBalance: number;
   }[];
+  quarterlySchedule: {
+    quarter: number;
+    isMoratorium: boolean;
+    principal: number;
+    interest: number;
+    totalPayment: number;
+    balance: number;
+  }[];
   monthlySampleSchedule: {
     month: number;
     isMoratorium: boolean;
@@ -112,7 +130,6 @@ export interface FinancialPlan {
 
 export interface FeasibilityScores {
   overallScore: number;
-  verdictLabel: string;
   demandScore: number;
   competitionScore: number;
   budgetFitScore: number;
@@ -173,10 +190,11 @@ export interface FeasibilityReport {
     localOperationalRisks: string[];
   };
   competitorMapping: {
-    competitionLevel: 'Low' | 'Moderate' | 'High' | 'Very High';
+    competitionLevel: CompetitionLevel;
     estimatedDensityNote: string;
     competitorProfile: string;
     differentiationStrategy: string;
+    searchUrl: string;
   };
   productPricing: {
     suggestedPriceRange: string;
@@ -192,11 +210,6 @@ export interface FeasibilityReport {
   // Next Steps & Advisory
   recommendedNextSteps: RecommendedNextStep[];
   isAiGenerated: boolean;
-  retrievedContextSummary?: {
-    districtCharacteristics: string;
-    villageProfile: string;
-    relevantScheme: string;
-  };
 }
 
 export interface UserInputFormState {
@@ -207,17 +220,17 @@ export interface UserInputFormState {
   customCategoryName?: string;
   availableMarginCapital: number;
   language: Language;
+  /** Similar businesses within 5 km, counted by the user. */
+  knownCompetitors?: number;
 }
 
 export interface BusinessComparisonItem {
   category: BusinessCategoryKey;
   label: string;
-  demandLevel: 'High' | 'Moderate' | 'Developing';
-  competitionLevel: 'Low' | 'Moderate' | 'High';
-  budgetFit: 'Optimal' | 'Manageable' | 'Tight';
-  riskLevel: 'Low' | 'Moderate' | 'Elevated';
+  demandLevel: 'High' | 'Moderate' | 'Low';
+  riskLevel: 'High' | 'Moderate' | 'Low';
   overallScore: number;
   projectCost: number;
-  recommendedScheme: string;
+  maximumLoan: number;
   keyHighlight: string;
 }

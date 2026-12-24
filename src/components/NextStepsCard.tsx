@@ -21,7 +21,7 @@ export const NextStepsCard: React.FC<NextStepsCardProps> = ({ steps, currentLang
           </p>
         </div>
         <span className="text-[10px] font-bold uppercase tracking-widest bg-[#2D5A27]/10 text-[#2D5A27] px-2.5 py-1 rounded border border-[#2D5A27]/20">
-          Action Roadmap
+          {getTranslation(currentLanguage, 'stepsTag')}
         </span>
       </div>
 
@@ -52,7 +52,7 @@ export const NextStepsCard: React.FC<NextStepsCardProps> = ({ steps, currentLang
 
             <div className="pt-3 mt-3 border-t border-stone-200 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#2D5A27]">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Action Step {step.stepNumber}</span>
+              <span>{getTranslation(currentLanguage, 'stepWord')} {step.stepNumber}</span>
             </div>
           </div>
         ))}

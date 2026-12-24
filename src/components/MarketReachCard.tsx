@@ -20,7 +20,7 @@ export const MarketReachCard: React.FC<MarketReachCardProps> = ({ marketReach, c
             {getTranslation(currentLanguage, 'comp1Title')}
           </h3>
           <p className="text-xs text-stone-600">
-            Catchment demographics, local buyer clusters, and dispatch routes
+            {getTranslation(currentLanguage, 'c1Sub')}
           </p>
         </div>
       </div>
@@ -36,8 +36,9 @@ export const MarketReachCard: React.FC<MarketReachCardProps> = ({ marketReach, c
           </p>
           <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-[#2D5A27] bg-[#2D5A27]/10 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5" />
-            <span>Effective Radius: {marketReach.coverageRadiusKm || '5 - 10 km'}</span>
+            <span>{getTranslation(currentLanguage, 'comp1Radius')}: {marketReach.coverageRadiusKm}</span>
           </div>
+          <p className="mt-2 text-[11px] text-stone-500 leading-relaxed">{getTranslation(currentLanguage, 'c1Note')}</p>
         </div>
 
         {/* Target Customers */}

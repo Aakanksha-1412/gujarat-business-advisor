@@ -17,12 +17,9 @@ export const SWOTGrid: React.FC<SWOTGridProps> = ({ swot, currentLanguage }) => 
             {getTranslation(currentLanguage, 'comp3Title')}
           </h3>
           <p className="text-xs text-stone-600">
-            Structured 4-quadrant strategic evaluation for rural venture viability
+            {getTranslation(currentLanguage, 'c3Sub')}
           </p>
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-widest bg-[#2D5A27]/10 text-[#2D5A27] px-2.5 py-1 rounded border border-[#2D5A27]/20">
-          Core Feasibility Framework
-        </span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

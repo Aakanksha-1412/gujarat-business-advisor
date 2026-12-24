@@ -29,7 +29,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-5xl mx-auto relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-bold uppercase tracking-widest bg-[#1F401B] text-[#F27D26] border border-[#F27D26]/40 mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#F27D26]" />
-            <span>Problem Statement P11 • Gujarat Rural Enterprise Innovation</span>
+            <span>{getTranslation(currentLanguage, 'homeTag')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
@@ -78,10 +78,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <section className="bg-white rounded-xl border border-stone-200 border-t-4 border-t-[#2D5A27] p-6 sm:p-8 shadow-xs">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-[10px] font-bold uppercase tracking-widest text-[#2D5A27] bg-[#2D5A27]/10 px-2.5 py-1 rounded border border-[#2D5A27]/20">
-              Simple 4-Step Process
+              {getTranslation(currentLanguage, 'homeSteps')}
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
-              From Location Input to Bank-Ready Feasibility Plan
+              {getTranslation(currentLanguage, 'homeStepsTitle')}
             </h2>
           </div>
 
@@ -95,13 +95,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               <TrendingUp className="w-5 h-5" />
             </div>
             <span className="text-[10px] uppercase tracking-widest text-[#2D5A27] font-bold block mb-1">
-              GEO INTEL
+              {getTranslation(currentLanguage, 'homeC1Tag')}
             </span>
             <h3 className="text-base font-bold text-stone-900 mb-2">
-              Hyper-Local Market Analysis
+              {getTranslation(currentLanguage, 'homeC1Title')}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
-              Considers Gujarat district agricultural output, taluka commercial clusters, and village road infrastructure.
+              {getTranslation(currentLanguage, 'homeC1Desc')}
             </p>
           </div>
 
@@ -110,13 +110,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Landmark className="w-5 h-5" />
             </div>
             <span className="text-[10px] uppercase tracking-widest text-[#F27D26] font-bold block mb-1">
-              DETERMINISTIC
+              {getTranslation(currentLanguage, 'homeC2Tag')}
             </span>
             <h3 className="text-base font-bold text-stone-900 mb-2">
-              90% Loan Financial Engine
+              {getTranslation(currentLanguage, 'homeC2Title')}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
-              Deterministic calculations structure your 10% margin into project cost, calculate 90% loan eligibility and EMI.
+              {getTranslation(currentLanguage, 'homeC2Desc')}
             </p>
           </div>
 
@@ -125,13 +125,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Scale className="w-5 h-5" />
             </div>
             <span className="text-[10px] uppercase tracking-widest text-[#2D5A27] font-bold block mb-1">
-              COMPREHENSIVE
+              {getTranslation(currentLanguage, 'homeC3Tag')}
             </span>
             <h3 className="text-base font-bold text-stone-900 mb-2">
-              6 Feasibility Dimensions
+              {getTranslation(currentLanguage, 'homeC3Title')}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
-              Complete evaluation covering Market Reach, Opportunities, SWOT, Threats, Competitor Mapping, and Pricing.
+              {getTranslation(currentLanguage, 'homeC3Desc')}
             </p>
           </div>
 
@@ -140,13 +140,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Users className="w-5 h-5" />
             </div>
             <span className="text-[10px] uppercase tracking-widest text-[#F27D26] font-bold block mb-1">
-              TRILINGUAL
+              {getTranslation(currentLanguage, 'homeC4Tag')}
             </span>
             <h3 className="text-base font-bold text-stone-900 mb-2">
-              Multilingual Gujarati / Hindi
+              {getTranslation(currentLanguage, 'homeC4Title')}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
-              Full native translations ensure rural entrepreneurs understand the report in Gujarati, Hindi, or English.
+              {getTranslation(currentLanguage, 'homeC4Desc')}
             </p>
           </div>
         </section>
@@ -156,13 +156,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#F27D26] uppercase tracking-widest mb-2">
               <Sparkles className="w-4 h-4 text-[#F27D26]" />
-              <span>Instant Hackathon Evaluation Example</span>
+              <span>{getTranslation(currentLanguage, 'homeDemoTag')}</span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-stone-900">
-              Anand District • Dairy Farming • ₹1,00,000 Margin Capital
+              {getTranslation(currentLanguage, 'homeDemoTitle')}
             </h3>
             <p className="text-xs text-stone-600 max-w-xl mt-1 leading-relaxed">
-              See how the assistant analyzes local AMUL cooperative collection hubs, structures ₹10 Lakh total project cost, and maps 90% loan eligibility under the Term Loan Scheme.
+              {getTranslation(currentLanguage, 'homeDemoDesc')}
             </p>
           </div>
 
@@ -170,7 +170,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={onTriggerDemo}
             className="px-6 py-3 rounded bg-[#2D5A27] hover:bg-[#1F401B] text-white font-bold text-xs uppercase tracking-wider shadow-sm shrink-0 flex items-center gap-2 cursor-pointer transition-all hover:scale-105"
           >
-            <span>Run Anand Demo Now</span>
+            <span>{getTranslation(currentLanguage, 'homeDemoBtn')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </section>
